@@ -1,0 +1,12 @@
+# Your own server settings and artwork
+/web/config.js
+/web/art/
+# Never commit game data, builds, keys or secrets
+*.grf
+*.gpf
+*.keystore
+*.jks
+.env
+/www/
+node_modules/
+*.log
