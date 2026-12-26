@@ -13,6 +13,8 @@ import CommonCSS from 'UI/Common.css?raw';
 import UIVersionManager from 'UI/UIVersionManager.js';
 import KEYS from 'Controls/KeyEventHandler.js';
 import ClampToViewport from 'UI/ClampToViewport.js';
+import FitToScreen from 'UI/FitToScreen.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import MessageBox, { fillMessageBox } from 'UI/Components/MessageBox/MessageBox.js';
 
 /**
@@ -173,12 +175,18 @@ class UIManager {
 	 * @param {number} Game screen height
 	 */
 	static fixResizeOverflow(WIDTH, HEIGHT) {
+		MobileLayout.refresh(WIDTH, HEIGHT);
+		const inset = MobileLayout.inset;
 		const keys = Object.keys(this.components);
 		for (let i = 0; i < keys.length; ++i) {
 			const component = this.components[keys[i]];
 			const el = component.ui ? component.ui[0] : null;
 			if (!el) continue;
-			ClampToViewport(el, WIDTH, HEIGHT, component.magnet);
+			if (component._isDraggable) {
+				component._fixPending = el.style.display === 'none';
+				FitToScreen(el, WIDTH, HEIGHT, component.screenShare);
+			}
+			ClampToViewport(el, WIDTH, HEIGHT, component.magnet, component._isDraggable ? inset : null);
 			if (component.onResize) {
 				component.onResize();
 			}

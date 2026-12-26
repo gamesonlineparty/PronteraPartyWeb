@@ -14,6 +14,8 @@ import { attachFrameTooltips } from 'UI/GUI/ButtonTooltip.js';
 import Mouse from 'Controls/MouseEventHandler.js';
 import Session from 'Engine/SessionStorage.js';
 import ClampToViewport from 'UI/ClampToViewport.js';
+import FitToScreen from 'UI/FitToScreen.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import whenDrawn from 'UI/WhenDrawn.js';
 import { ensureDeps, getCursor, getEntityManager, getRenderer } from 'UI/GUI/GUIDeps.js';
 import { addNoCursorFallback, trackNoCursorStyle, untrackNoCursorStyle } from 'UI/GUI/NoCursorFallback.js';
@@ -270,9 +272,12 @@ class GUIComponent {
 	 */
 	_fixPositionOverflow() {
 		if (!this._host || !this._isDraggable) return;
+		// A hidden window has no size yet: focus() comes back to it once it is open
+		this._fixPending = this._host.style.display === 'none';
 		const WIDTH = getRenderer()?.width ?? window.innerWidth;
 		const HEIGHT = getRenderer()?.height ?? window.innerHeight;
-		ClampToViewport(this._host, WIDTH, HEIGHT, this.magnet);
+		FitToScreen(this._host, WIDTH, HEIGHT, this.screenShare);
+		ClampToViewport(this._host, WIDTH, HEIGHT, this.magnet, MobileLayout.inset);
 	}
 
 	// ─── Lifecycle: remove ─────────────────────────────────
@@ -335,6 +340,9 @@ class GUIComponent {
 	 * Equivalent to UIComponent.prototype.focus().
 	 */
 	focus() {
+		if (this._fixPending && this._host?.style.display !== 'none') {
+			this._fixPositionOverflow();
+		}
 		if (!this.manager || !this.needFocus) return;
 
 		const components = this.manager.components;

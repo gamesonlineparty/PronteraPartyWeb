@@ -10,6 +10,7 @@
 import Context from 'Core/Context.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import Preferences from 'Core/Preferences.js';
 import Session from 'Engine/SessionStorage.js';
 import MovementController from 'Engine/MapEngine/MovementController.js';
@@ -25,6 +26,9 @@ import Client from 'Core/Client.js';
 import htmlText from './MobileUI.html?raw';
 import cssText from './MobileUI.css?raw';
 import defaultTexts from './robrowser_mobileui.txt?raw';
+import portugueseTexts from './robrowser_mobileui.pt.txt?raw';
+import spanishTexts from './robrowser_mobileui.es.txt?raw';
+import { pickByLanguage } from 'Utils/PageLanguage.js';
 import glMatrix from 'Vendors/gl-matrix.js';
 import Camera from 'Renderer/Camera.js';
 import BattleMode from 'Controls/BattleMode.js';
@@ -69,11 +73,11 @@ const _preferences = Preferences.get(
 );
 
 /**
- * Language file: bundled English defaults, optionally overridden by
- * data/robrowser_mobileui.txt from the remote client.
+ * Language file: bundled texts in the language of the page over the English ones,
+ * optionally overridden by data/robrowser_mobileui.txt from the remote client.
  */
 const C_LANG_FILE = 'data/robrowser_mobileui.txt';
-const _texts = parseTexts(defaultTexts);
+const _texts = parseTexts(pickByLanguage({ pt: portugueseTexts, es: spanishTexts }, ''), parseTexts(defaultTexts));
 let guideShownThisSession = false;
 
 /**
@@ -230,6 +234,9 @@ function buildGuide(root) {
 
 		section.entries.forEach(entry => {
 			const button = entry.button ? root.querySelector(entry.button) : null;
+			if (entry.button && !button) {
+				return;
+			}
 
 			const row = document.createElement('div');
 			row.className = 'guideEntry';
@@ -636,10 +643,43 @@ MobileUI.init = function init() {
 	// Initialize the NPC Talk Button - MicromeX
 	setupTalkToNpcButton();
 
+	// An app's page is already full screen
+	if (MobileLayout.isInApp()) {
+		root.querySelector('#fullscreenButton').remove();
+	}
+	MobileLayout.onRefresh(applyLayout);
+
 	setupGuide(root);
 	applyTexts();
 	loadTexts();
 };
+
+/**
+ * Hand the places of the touch controls over to the CSS.
+ *
+ * @param {object|null} layout - UI/MobileLayout.js
+ */
+function applyLayout(layout) {
+	const container = MobileUI.getRoot().querySelector('#MobileUI');
+
+	container.classList.toggle('sideways', !!layout);
+	if (!layout) {
+		return;
+	}
+	const places = {
+		'--tools-x': layout.tools.x,
+		'--tools-y': layout.tools.y,
+		'--tool-size': layout.cell,
+		'--tool-step': layout.step,
+		'--joystick-x': layout.joystick.x,
+		'--joystick-y': layout.joystick.y,
+		'--pad-right': layout.padRight,
+		'--pad-bottom': layout.padBottom
+	};
+	for (const [name, value] of Object.entries(places)) {
+		container.style.setProperty(name, `${value}px`);
+	}
+}
 
 /**
  * Logs the key press to the console and performs the key press action.
@@ -1385,6 +1425,8 @@ MobileUI.onAppend = function onAppend() {
 	this._host.style.zIndex = '1000';
 	// Width/height handled by CSS :host { width:100%; height:100% }
 	// so the overlay always matches the viewport on resize/rotate.
+
+	MobileLayout.refresh(Renderer.width, Renderer.height);
 };
 
 /**
@@ -1437,6 +1479,7 @@ MobileUI.onRemove = function onRemove() {
 MobileUI.show = function show() {
 	this.getRoot().querySelector('#MobileUI').classList.remove('guideOnly');
 	this._host.style.display = 'block';
+	MobileLayout.refresh(Renderer.width, Renderer.height);
 	return showGuideOnActivate();
 };
 

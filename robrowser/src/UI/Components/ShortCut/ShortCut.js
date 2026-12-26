@@ -19,6 +19,7 @@ import Renderer from 'Renderer/Renderer.js';
 import Mouse from 'Controls/MouseEventHandler.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import ItemInfo from 'UI/Components/ItemInfo/ItemInfo.js';
 import Inventory from 'UI/Components/Inventory/Inventory.js';
 import SkillListMH from 'UI/Components/SkillListMH/SkillListMH.js';
@@ -165,8 +166,13 @@ ShortCut.onAppend = function onAppend() {
 	this._host.style.height = `${34 * _preferences.size}px`;
 	ShortCut.onSizeChange(_preferences.size);
 	const rect = this._host.getBoundingClientRect();
-	this._host.style.top = `${Math.min(Math.max(0, _preferences.y), Renderer.height - rect.height)}px`;
-	this._host.style.left = `${Math.min(Math.max(0, _preferences.x), Renderer.width - rect.width)}px`;
+	const place = MobileLayout.place('ShortCut', _preferences, Renderer.width, Renderer.height);
+	this._host.style.top = `${Math.min(Math.max(0, place.y), Renderer.height - rect.height)}px`;
+	this._host.style.left = `${Math.min(Math.max(0, place.x), Renderer.width - rect.width)}px`;
+	MobileLayout.follow('ShortCut', {
+		position: () => (this.__active ? { x: this._host.offsetLeft, y: this._host.offsetTop } : null),
+		move: ({ x, y }) => Object.assign(this._host.style, { left: `${x}px`, top: `${y}px` })
+	});
 	this.magnet.TOP = _preferences.magnet_top;
 	this.magnet.BOTTOM = _preferences.magnet_bottom;
 	this.magnet.LEFT = _preferences.magnet_left;
@@ -196,8 +202,12 @@ ShortCut.onRemove = function onRemove() {
 	_activeAnimations.clear();
 
 	// Save preferences
-	_preferences.y = parseInt(this._host.style.top, 10);
-	_preferences.x = parseInt(this._host.style.left, 10);
+	const { x, y } = MobileLayout.toSave('ShortCut', {
+		x: parseInt(this._host.style.left, 10),
+		y: parseInt(this._host.style.top, 10)
+	});
+	_preferences.y = y;
+	_preferences.x = x;
 	_preferences.size = Math.floor(parseInt(this._host.style.height, 10) / 34);
 	_preferences.magnet_top = this.magnet.TOP;
 	_preferences.magnet_bottom = this.magnet.BOTTOM;

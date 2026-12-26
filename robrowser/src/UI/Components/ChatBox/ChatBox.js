@@ -22,6 +22,7 @@ import UIManager from 'UI/UIManager.js';
 import { tipTagId, tipTagTitle, TIP_TAG_COLOR } from 'DB/TipBox/TipTag.js';
 import { onTipTagClick } from 'UI/GUI/TextLinks.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import 'UI/Elements/Elements.js';
 import ContextMenu from 'UI/Components/ContextMenu/ContextMenu.js';
 import htmlText from './ChatBox.html?raw';
@@ -185,8 +186,30 @@ ChatBox.init = function init() {
 	ChatBox.updateHeight();
 	ChatBox.applyFontScale();
 
-	this._host.style.top = `${Math.min(Math.max(0, _preferences.y - (this._host.offsetHeight || 0)), Renderer.height - (this._host.offsetHeight || 0))}px`;
-	this._host.style.left = `${Math.min(Math.max(0, _preferences.x), Renderer.width - (this._host.offsetWidth || 0))}px`;
+	const moveTo = ({ x, y, width }) => {
+		// The box is as wide as the space between the touch controls
+		if (width) {
+			this._host.style.setProperty('--chat-width', `${width}px`);
+		} else {
+			this._host.style.removeProperty('--chat-width');
+		}
+		const height = this._host.offsetHeight || 0;
+		this._host.style.top = `${Math.min(Math.max(0, y - height), Renderer.height - height)}px`;
+		this._host.style.left = `${Math.min(Math.max(0, x), Renderer.width - (this._host.offsetWidth || 0))}px`;
+	};
+	const held = _preferences.magnet_bottom ? Infinity : _preferences.y;
+	const place = MobileLayout.place('ChatBox', { x: _preferences.x, y: held }, Renderer.width, Renderer.height);
+	moveTo({ ...place, y: place.y === Infinity ? _preferences.y : place.y });
+	MobileLayout.follow('ChatBox', {
+		position: () =>
+			this.__active
+				? {
+						x: this._host.offsetLeft,
+						y: this.magnet.BOTTOM ? Infinity : this._host.offsetTop + this._host.offsetHeight
+					}
+				: null,
+		move: moveTo
+	});
 
 	this.magnet.TOP = _preferences.magnet_top;
 	this.magnet.BOTTOM = _preferences.magnet_bottom;
@@ -911,8 +934,12 @@ ChatBox.onAppend = function OnAppend() {
  * Stop custom scroll
  */
 ChatBox.onRemove = function OnRemove() {
-	_preferences.y = (parseInt(this._host.style.top, 10) || 0) + (this._host.offsetHeight || 0);
-	_preferences.x = parseInt(this._host.style.left, 10) || 0;
+	const { x, y } = MobileLayout.toSave('ChatBox', {
+		x: parseInt(this._host.style.left, 10) || 0,
+		y: (parseInt(this._host.style.top, 10) || 0) + (this._host.offsetHeight || 0)
+	});
+	_preferences.y = y;
+	_preferences.x = x;
 	_preferences.height = _heightIndex;
 	_preferences.magnet_top = this.magnet.TOP;
 	_preferences.magnet_bottom = this.magnet.BOTTOM;

@@ -16,6 +16,7 @@ import Client from 'Core/Client.js';
 import Renderer from 'Renderer/Renderer.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import ScreenEffectManager from 'Renderer/ScreenEffectManager.js';
 import Session from 'Engine/SessionStorage.js';
 import htmlText from './StatusIcons.html?raw';
@@ -226,6 +227,15 @@ function addResizedStatusIcon(img, index) {
 	};
 }
 
+MobileLayout.onRefresh(layout => {
+	if (!StatusIcons._host) {
+		return;
+	}
+	StatusIcons._host.style.top = layout ? `${layout.status.top}px` : '';
+	StatusIcons._host.style.right = layout ? `${layout.status.right}px` : '';
+	resetElementsPosition();
+});
+
 /**
  * Reset elements position.
  *
@@ -239,7 +249,7 @@ function resetElementsPosition() {
 	let y = 0;
 
 	for (let i = 0; i < count; ++i, y += 36) {
-		if (y > Renderer.height - 166) {
+		if (MobileLayout.current ? i : y > Renderer.height - 166) {
 			y = 0;
 			x += 45;
 		}
@@ -373,7 +383,8 @@ function createElement(index) {
 function addElement(element) {
 	const root = StatusIcons.getRoot();
 	const elements = root.querySelectorAll('.state');
-	const max = ((Renderer.height - 166) / 36) | 0;
+	// On a phone the icons make one row, as the touch keys start under it
+	const max = MobileLayout.current ? 1 : ((Renderer.height - 166) / 36) | 0;
 	const count = elements.length;
 	const x = ((count / max) | 0) * 45;
 	const y = (count % max) * 36;

@@ -181,6 +181,48 @@ Texture.removeMagenta = function removeMagenta(canvas) {
 };
 
 /**
+ * Take the magenta out of the edges of a text drawn on the client's key: some
+ * translated buttons were saved with a smoothed text, whose edges are a mix
+ * of its grey and of magenta that the key does not match.
+ *
+ * @param {Uint8ClampedArray|Uint8Array} data RGBA pixels, changed in place
+ */
+Texture.unmixMagenta = function unmixMagenta(data) {
+	for (let i = 0; i < data.length; i += 4) {
+		const magenta = Math.min(data[i], data[i + 2]) - data[i + 1];
+		if (!data[i + 3] || magenta <= 0) {
+			continue;
+		}
+		const alpha = 1 - magenta / 255;
+		const grey = alpha > 0 ? data[i + 1] / alpha : 0;
+		data[i] = data[i + 1] = data[i + 2] = grey;
+		data[i + 3] *= alpha;
+	}
+};
+
+/**
+ * Texture.unmixMagenta on an image already loaded by Core/Client.js
+ *
+ * @param {string} url
+ * @return {Promise<string>} the image's new url
+ */
+Texture.withoutMagentaEdges = async function withoutMagentaEdges(url) {
+	const img = new Image();
+	img.src = url;
+	await img.decode();
+
+	const canvas = document.createElement('canvas');
+	canvas.width = img.width;
+	canvas.height = img.height;
+	const ctx = canvas.getContext('2d', { willReadFrequently: true });
+	ctx.drawImage(img, 0, 0);
+	const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+	Texture.unmixMagenta(imageData.data);
+	ctx.putImageData(imageData, 0, 0);
+	return canvas.toDataURL();
+};
+
+/**
  * A world texture's pixels as the client keeps them: a texture
  * with an alpha channel (TGA, PNG) in A4R4G4B4, any other in A1R5G5B5. Each channel loses its low bits and the
  * shader reads it back with the bits repeated (5 bits: v << 3 | v >> 2; 4 bits: v * 17). The pixels whose packed

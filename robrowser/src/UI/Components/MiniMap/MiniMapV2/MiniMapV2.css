@@ -1,6 +1,6 @@
 :host {
-	top: 16px;
-	right: 16px;
+	top: calc(16px + env(safe-area-inset-top, 0px));
+	right: calc(16px + env(safe-area-inset-right, 0px));
 }
 
 #MiniMapV2 .info_container {

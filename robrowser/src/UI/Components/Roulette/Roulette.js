@@ -152,8 +152,8 @@ function addRouletteIcon() {
 	_iconBtn.className = 'rouletteIcon';
 	Object.assign(_iconBtn.style, {
 		position: 'absolute',
-		top: '74px',
-		right: '145px',
+		top: 'calc(74px + env(safe-area-inset-top, 0px))',
+		right: 'calc(145px + env(safe-area-inset-right, 0px))',
 		width: '43px',
 		height: '43px',
 		border: 'none',

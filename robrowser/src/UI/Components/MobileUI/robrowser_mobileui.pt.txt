@@ -1,0 +1,60 @@
+// Textos da Mobile UI em português do Brasil, com os IDs de robrowser_mobileui.txt
+// --- Janela do guia ---
+GUIDE_TITLE = Guia da interface mobile
+GUIDE_INTRO = Boas-vindas aos controles por toque! Toque em um botão para usá-lo ou segure por um segundo para ver uma breve descrição. Este guia lista todos os botões da interface mobile.
+GUIDE_COMMAND = Você pode abrir este guia novamente a qualquer momento digitando /mobileguide no chat.
+GUIDE_NEVER_SHOW = Não mostrar novamente
+GUIDE_CLOSE = Fechar
+GUIDE_SECTION_GENERAL = Geral
+GUIDE_SECTION_SKILLBAR = Barra de habilidades
+GUIDE_SECTION_ACTIONS = Ações
+GUIDE_SECTION_LEFT = Barra esquerda
+GUIDE_SECTION_RIGHT = Barra direita
+GUIDE_JOYSTICK_LABEL = Joystick
+GUIDE_JOYSTICK = Arraste o joystick no canto inferior esquerdo para andar. Seu personagem continua andando nessa direção enquanto você segurar.
+GUIDE_SKILLROWS_LABEL = F1-F9 / 1-9 / Q-O / A-L
+GUIDE_SKILLROWS = Os nove botões ao redor do botão de ataque ativam os atalhos da linha selecionada na barra de habilidades. Use o botão de alternância para trocar de linha.
+
+// --- Descrições dos botões (dicas ao segurar e guia) ---
+// Dica ao segurar: TIP_<button> | Descrição no guia: DESC_<button>
+TIP_toggleUIButton = Mostrar / ocultar controles mobile
+DESC_toggleUIButton = Mostra ou oculta todos os outros botões mobile. Oculte quando quiser apenas observar o jogo e mostre novamente quando precisar.
+
+TIP_fullscreenButton = Alternar tela cheia
+DESC_fullscreenButton = Alterna o jogo entre o modo tela cheia e o modo janela.
+
+TIP_skillKey = Atalho %s da barra de habilidades
+DESC_skillKey = Ativa a habilidade ou o item colocado no espaço %s da barra de habilidades.
+
+TIP_switchshorcutButton = Trocar linha da barra de habilidades (F1-F9 / 1-9 / Q-O / A-L)
+DESC_switchshorcutButton = Alterna os nove botões de habilidade entre as quatro linhas de atalhos: F1-F9, 1-9, Q-O e A-L.
+
+TIP_attackButton = Atacar o alvo selecionado
+DESC_attackButton = Ataca o alvo selecionado. Se nada estiver selecionado, o monstro mais próximo é marcado como alvo e atacado.
+
+TIP_pickupButton = Pegar o item mais próximo
+DESC_pickupButton = Anda até o item mais próximo no chão e o pega.
+
+TIP_talktonpcButton = Falar com o NPC mais próximo
+DESC_talktonpcButton = Inicia uma conversa com o NPC mais próximo em até 3 células.
+
+TIP_f10Button = Alterar tamanho da janela de chat (F10)
+DESC_f10Button = Altera o tamanho da janela de chat, o mesmo que pressionar F10 no teclado.
+
+TIP_f12Button = Alterar tamanho da barra de habilidades (F12)
+DESC_f12Button = Altera o tamanho da barra de habilidades, o mesmo que pressionar F12 no teclado.
+
+TIP_insButton = Sentar / levantar
+DESC_insButton = Faz seu personagem sentar ou levantar (comando /sit).
+
+TIP_toggleStatusButton = Mostrar / ocultar ícones de estado
+DESC_toggleStatusButton = Mostra ou oculta os ícones de estado no lado direito da tela.
+
+TIP_toggleTargetingButton = Alternar mira por toque
+DESC_toggleTargetingButton = Ativa ou desativa a mira por toque. Quando ativada, tocar em um monstro ou jogador apenas o seleciona em vez de atacar, e os botões de seguir e mirar automaticamente ficam disponíveis.
+
+TIP_toggleAutoFollowButton = Seguir automaticamente o alvo selecionado
+DESC_toggleAutoFollowButton = Faz seu personagem seguir o alvo selecionado até você desativar. Requer mira por toque.
+
+TIP_toggleAutoTargetButton = Mirar automaticamente no monstro mais próximo
+DESC_toggleAutoTargetButton = Mantém o monstro mais próximo selecionado automaticamente para que o botão de ataque sempre tenha um alvo. Requer mira por toque.

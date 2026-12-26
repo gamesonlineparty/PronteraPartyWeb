@@ -16,6 +16,7 @@ import 'UI/Elements/Elements.js';
 import Client from 'Core/Client.js';
 import DB from 'DB/DBManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import Mouse from 'Controls/MouseEventHandler.js';
 import Preferences from 'Core/Preferences.js';
 import Renderer from 'Renderer/Renderer.js';
@@ -162,6 +163,7 @@ export function createSkillList({
 				_btnLevelUp.style.border = 'none';
 				_btnLevelUp.style.backgroundColor = 'transparent';
 				_btnLevelUp.style.backgroundRepeat = 'no-repeat';
+				MobileLayout.placeLevelUp(_btnLevelUp, 1);
 			}
 			_btnLevelUp.remove();
 			_btnLevelUp.addEventListener('click', () => {

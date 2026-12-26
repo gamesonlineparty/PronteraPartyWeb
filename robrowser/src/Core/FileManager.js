@@ -6,6 +6,8 @@
  * This file is part of ROBrowser, (http://www.robrowser.com/).
  *
  * @author Vincent Thibault
+ *
+ * Modified for Prontera Party (2026-12-25): remote files can be resolved through Core/PlayIndex.js.
  */
 
 import GameFile from 'Loaders/GameFile.js';
@@ -19,6 +21,7 @@ import Str from 'Loaders/Str.js';
 import Imf from 'Loaders/Imf.js';
 import FileSystem from 'Core/FileSystem.js';
 import ResourceCache from 'Core/ResourceCache.js';
+import PlayIndex from 'Core/PlayIndex.js';
 
 // Load dependencies
 /* global process */
@@ -357,6 +360,10 @@ class FileManager {
 	static search(regex) {
 		// Use hosted client (only one to be async ?)
 		if (!FileManager.gameFiles.length && FileManager.remoteClient) {
+			if (PlayIndex.handles(FileManager.remoteClient)) {
+				return PlayIndex.search(regex);
+			}
+
 			const req = new XMLHttpRequest();
 			req.open('POST', FileManager.remoteClient, false);
 			req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
@@ -430,6 +437,31 @@ class FileManager {
 	 * @param {function} callback
 	 */
 	static getHTTP(filename, callback) {
+		if (FileManager.remoteClient && PlayIndex.handles(FileManager.remoteClient)) {
+			PlayIndex.load(FileManager.remoteClient)
+				.then(() => PlayIndex.resolve(filename))
+				.then(
+					object => {
+						if (!object) {
+							callback(null, "Can't get file");
+						} else if (object.audio) {
+							callback(object.url);
+						} else {
+							FileManager._request(
+								filename,
+								object.key,
+								object.url,
+								PlayIndex.NAMESPACE,
+								callback,
+								object.hash
+							);
+						}
+					},
+					() => callback(null, "Can't get file index")
+				);
+			return;
+		}
+
 		filename = filename.replace(/\\/g, '/');
 		let url = filename.replace(/[^/]+/g, a => {
 			return encodeURIComponent(a);
@@ -451,6 +483,20 @@ class FileManager {
 
 		const namespace = FileManager.getCacheNamespace();
 		const normalizedPath = ResourceCache.normalizePath(filename);
+		FileManager._request(filename, normalizedPath, url, namespace, callback);
+	}
+
+	/**
+	 * Request a remote resource once, however many callers are waiting for it.
+	 *
+	 * @param {string} filename
+	 * @param {string} normalizedPath
+	 * @param {string} url
+	 * @param {string} namespace
+	 * @param {function} callback
+	 * @param {string} [hash] content hash, when known: a cached copy is then always valid
+	 */
+	static _request(filename, normalizedPath, url, namespace, callback, hash) {
 		const inflightKey = `${namespace}::${normalizedPath}`;
 
 		// Deduplicate concurrent requests for the same resource
@@ -478,7 +524,7 @@ class FileManager {
 			}
 		};
 
-		FileManager._resolveRemoteResource(filename, normalizedPath, url, namespace)
+		FileManager._resolveRemoteResource(filename, normalizedPath, url, namespace, hash)
 			.then(result => {
 				finish(result.buffer, result.error);
 			})
@@ -494,16 +540,17 @@ class FileManager {
 	 * @param {string} normalizedPath
 	 * @param {string} url
 	 * @param {string} namespace
+	 * @param {string} [hash]
 	 * @returns {Promise<{buffer: ArrayBuffer|null, error?: string}>}
 	 */
-	static async _resolveRemoteResource(filename, normalizedPath, url, namespace) {
+	static async _resolveRemoteResource(filename, normalizedPath, url, namespace, hash) {
 		const useCache = FileManager.enableResourceCache && ResourceCache.isAvailable();
 		let cachedEntry = null;
 		let cacheStatus = 'miss';
 
 		if (useCache) {
 			cachedEntry = await ResourceCache.get(normalizedPath, namespace);
-			cacheStatus = ResourceCache.evaluateEntry(cachedEntry);
+			cacheStatus = hash && cachedEntry?.data?.byteLength ? 'fresh' : ResourceCache.evaluateEntry(cachedEntry);
 
 			if (cacheStatus === 'fresh') {
 				ResourceCache.touch(cachedEntry);
@@ -561,6 +608,9 @@ class FileManager {
 		}
 
 		if (response.buffer) {
+			if (hash && !(await PlayIndex.matches(response.buffer, hash))) {
+				return { buffer: response.buffer };
+			}
 			if (useCache) {
 				ResourceCache.set(
 					normalizedPath,
@@ -589,7 +639,7 @@ class FileManager {
 
 	static getBatchHTTP(filename, callback) {
 		// Only batch when using remote client
-		if (!FileManager.remoteClient) {
+		if (!FileManager.remoteClient || PlayIndex.handles(FileManager.remoteClient)) {
 			FileManager.getHTTP(filename, callback);
 			return;
 		}

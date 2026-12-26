@@ -29,6 +29,7 @@ import SpriteRenderer from 'Renderer/SpriteRenderer.js';
 import UIVersionManager from 'UI/UIVersionManager.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import 'UI/Elements/Elements.js';
 import ItemInfo from 'UI/Components/ItemInfo/ItemInfo.js';
 import CartItems from 'UI/Components/CartItems/CartItems.js';
@@ -173,6 +174,7 @@ export function createEquipment({
 			if (lvlupEl) {
 				_btnLevelUp = lvlupEl;
 				lvlupEl.remove();
+				MobileLayout.placeLevelUp(_btnLevelUp, 0);
 				_btnLevelUp.addEventListener('mousedown', e => e.stopImmediatePropagation());
 				_btnLevelUp.addEventListener('click', () => {
 					if (_btnLevelUp.parentNode) _btnLevelUp.remove();

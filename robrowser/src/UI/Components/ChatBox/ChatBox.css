@@ -5,7 +5,8 @@
 #chatbox {
 	position: relative;
 	left: 5px;
-	width: 595px;
+	/* Set by UI/MobileLayout.js on a phone */
+	width: var(--chat-width, 595px);
 }
 
 /** Tabs **/

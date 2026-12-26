@@ -55,6 +55,7 @@ import PrivateAirship from 'UI/Components/PrivateAirship/PrivateAirship.js';
 
 import PACKETVER from 'Network/PacketVerManager.js';
 
+import { pickByLanguage } from 'Utils/PageLanguage.js';
 import { getNavigationRoute, setNavigationRoute } from './NavigationRouteState.js';
 
 import NavigationHelp from 'UI/Components/NavigationHelp/NavigationHelp.js';
@@ -1917,6 +1918,10 @@ Navigation.init = function init() {
 	setSelectedRoadIcon(_selectedRoadIconIndex);
 
 	// The "Minimize" check only changes its own state in the client
+	root.querySelector('.minimize-check .label').textContent = pickByLanguage(
+		{ pt: 'Minimizar', es: 'Minimizar' },
+		'Minimize'
+	);
 	const minimizeCheck = bind('.minimize-check', () =>
 		setCheck(minimizeCheck, !minimizeCheck.classList.contains('checked'))
 	);

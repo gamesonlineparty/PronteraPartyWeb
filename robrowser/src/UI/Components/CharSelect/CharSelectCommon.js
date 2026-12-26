@@ -29,6 +29,8 @@ import StatusConst from 'DB/Status/StatusState.js';
 import Camera from 'Renderer/Camera.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import { COMPACT_HEIGHT, fitScale } from 'UI/FitToScreen.js';
+import { readInset } from 'UI/MobileLayout.js';
 import 'UI/Elements/Elements.js';
 import PACKETVER from 'Network/PacketVerManager.js';
 
@@ -212,11 +214,31 @@ export function createCharSelect(config) {
 		});
 	};
 
+	if (gridLayout) {
+		/**
+		 * On a phone held sideways the box is laid out whole, then drawn smaller.
+		 */
+		Component.onResize = function onResize() {
+			const grid = this.getRoot()?.querySelector('.char_select_container');
+			if (!grid) {
+				return;
+			}
+			const compact = Renderer.height < COMPACT_HEIGHT;
+			const { left, right } = readInset();
+
+			grid.classList.toggle('compact', compact);
+			grid.style.transform = compact
+				? `scale(${fitScale(1000, 515, Renderer.width - 2 * Math.max(left, right), Renderer.height)})`
+				: '';
+		};
+	}
+
 	/**
 	 * Once append to body
 	 */
 	Component.onAppend = function onAppend() {
 		if (gridLayout) {
+			Component.onResize();
 			Component.updateCharSlot();
 
 			startCountdownInterval();

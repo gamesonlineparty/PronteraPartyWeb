@@ -38,6 +38,9 @@ Object.assign(_container.style, {
 	zIndex: '1',
 	width: '100%',
 	height: '100%',
+	overflow: 'hidden',
+	containerType: 'size',
+	backgroundPosition: 'center',
 	backgroundColor: 'black'
 });
 
@@ -51,6 +54,26 @@ Object.assign(_canvas.style, { position: 'absolute', top: '0', left: '0', zIndex
  * @var {CanvasRenderingContext2D} Background context
  */
 const _ctx = _canvas.getContext('2d');
+
+/** The client's own screen, for the time the tiles take to load */
+const SCREEN_RATIO = 4 / 3;
+
+/**
+ * Size a grid of tiles to cover the container without stretching them.
+ *
+ * @param {HTMLElement} grid
+ * @param {number} ratio - width over height of all the tiles together
+ */
+function coverWithGrid(grid, ratio) {
+	Object.assign(grid.style, {
+		position: 'absolute',
+		top: '50%',
+		left: '50%',
+		transform: 'translate(-50%, -50%)',
+		width: `max(100cqw, ${100 * ratio}cqh)`,
+		height: `max(100cqh, ${100 / ratio}cqw)`
+	});
+}
 
 /**
  * Render background (or a black background if no image is loaded yet)
@@ -146,18 +169,24 @@ class Background {
 			let loadedCount = 0;
 			const total = filename.length;
 			const divs = [];
+			const grid = document.createElement('div');
+			coverWithGrid(grid, SCREEN_RATIO);
+			_container.appendChild(grid);
 
 			// Pre-create the grid cells in exact order
 			for (let i = 0; i < total; i++) {
 				const div = document.createElement('div');
 				Object.assign(div.style, {
-					width: '25%',
-					height: '33.333%',
+					// One pixel over the next tile: no seam at a fractional size
+					width: 'calc(25% + 1px)',
+					height: 'calc(33.333% + 1px)',
+					marginRight: '-1px',
+					marginBottom: '-1px',
 					float: 'left',
 					backgroundSize: '100% 100%'
 				});
 				divs.push(div);
-				_container.appendChild(div);
+				grid.appendChild(div);
 			}
 
 			filename.forEach((file, index) => {
@@ -167,6 +196,11 @@ class Background {
 					fullPath,
 					url => {
 						divs[index].style.backgroundImage = `url(${url})`;
+						if (index === 0) {
+							const tile = new Image();
+							tile.onload = () => coverWithGrid(grid, (tile.width * 4) / (tile.height * 3));
+							tile.src = url;
+						}
 
 						loadedCount++;
 						if (loadedCount === total) {
@@ -189,7 +223,7 @@ class Background {
 				url => {
 					Object.assign(_container.style, {
 						backgroundImage: `url(${url})`,
-						backgroundSize: '100% 100%'
+						backgroundSize: 'cover'
 					});
 					if (exist && callback) callback();
 				},

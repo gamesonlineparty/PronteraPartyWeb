@@ -48,8 +48,8 @@ export function attachDraggable(component, handle) {
 
 		const x = host.offsetLeft - Mouse.screen.x;
 		const y = host.offsetTop - Mouse.screen.y;
-		const width = host.offsetWidth;
-		const height = host.offsetHeight;
+		// As drawn: UI/FitToScreen.js may scale the window
+		const { width, height } = host.getBoundingClientRect();
 
 		// Build snap cache from other active components
 		_snapCache = [];
@@ -75,11 +75,12 @@ export function attachDraggable(component, handle) {
 					continue;
 				}
 
+				const drawn = el.getBoundingClientRect();
 				_snapCache.push({
 					left: el.offsetLeft,
 					top: el.offsetTop,
-					right: el.offsetLeft + el.offsetWidth,
-					bottom: el.offsetTop + el.offsetHeight
+					right: el.offsetLeft + drawn.width,
+					bottom: el.offsetTop + drawn.height
 				});
 			}
 		}

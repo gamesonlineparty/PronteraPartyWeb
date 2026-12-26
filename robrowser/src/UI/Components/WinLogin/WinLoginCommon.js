@@ -14,7 +14,14 @@ import KEYS from 'Controls/KeyEventHandler.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
 import PerfProbe from 'Core/PerfProbe.js';
+import { pickByLanguage } from 'Utils/PageLanguage.js';
+import Texture from 'Utils/Texture.js';
 import 'UI/Elements/Elements.js';
+
+const LABELS = {
+	pt: { '.replay': 'Replay', '.signup': 'Cadastrar' },
+	es: { '.replay': 'Repetición', '.signup': 'Registrarse' }
+};
 
 export function createWinLogin({ name, htmlText, cssText }) {
 	const Component = new GUIComponent(name, cssText);
@@ -59,6 +66,15 @@ export function createWinLogin({ name, htmlText, cssText }) {
 		root.querySelector('.connect').addEventListener('click', connect);
 		root.querySelector('.exit').addEventListener('click', exit);
 
+		// The buttons the client has no text for
+		const labels = pickByLanguage(LABELS, {});
+		for (const [selector, label] of Object.entries(labels)) {
+			const button = root.querySelector(selector);
+			if (button) {
+				button.textContent = label;
+			}
+		}
+
 		// Replay Upload, only present on the UI versions supporting replays
 		const replayUpload = root.querySelector('.replay-upload');
 		const replayButton = root.querySelector('.replay');
@@ -91,12 +107,7 @@ export function createWinLogin({ name, htmlText, cssText }) {
 		_inputUsername.value = _preferences.saveID ? _preferences.ID : '';
 		_inputPassword.value = '';
 
-		Client.loadFile(
-			`${DB.INTERFACE_PATH}login_interface/chk_save${_preferences.saveID ? 'on' : 'off'}.bmp`,
-			url => {
-				_buttonSave.style.backgroundImage = 'url(' + url + ')';
-			}
-		);
+		drawSaveButton();
 
 		if (_preferences.ID.length) {
 			_inputPassword.focus();
@@ -135,14 +146,19 @@ export function createWinLogin({ name, htmlText, cssText }) {
 		return true;
 	};
 
+	function drawSaveButton() {
+		const { saveID } = _preferences;
+		Client.loadFile(`${DB.INTERFACE_PATH}login_interface/chk_save${saveID ? 'on' : 'off'}.bmp`, async url => {
+			const image = await Texture.withoutMagentaEdges(url).catch(() => url);
+			if (saveID === _preferences.saveID) {
+				_buttonSave.style.backgroundImage = `url(${image})`;
+			}
+		});
+	}
+
 	function toggleSaveButton() {
 		_preferences.saveID = !_preferences.saveID;
-		Client.loadFile(
-			`${DB.INTERFACE_PATH}login_interface/chk_save${_preferences.saveID ? 'on' : 'off'}.bmp`,
-			url => {
-				_buttonSave.style.backgroundImage = 'url(' + url + ')';
-			}
-		);
+		drawSaveButton();
 	}
 
 	function exit() {

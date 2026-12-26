@@ -2,6 +2,7 @@ import TextEncoding from 'Utils/CodepageManager.js';
 import { lua } from 'DB/Loaders/LuaRuntime.js';
 import ParsedTableCache from 'DB/Loaders/ParsedTableCache.js';
 import Client from 'Core/Client.js';
+import { translateLeftover } from 'Utils/PageLanguage.js';
 
 const SYSTEM_LUA_PARSER_VERSION = 1;
 
@@ -496,7 +497,7 @@ export function createSystemDatabase(DB, getUserCharpage) {
 				return defaultText !== undefined ? defaultText : 'NO MSG ' + id;
 			}
 
-			return MsgStringTable[id];
+			return translateLeftover(MsgStringTable[id]);
 		}
 
 		/**

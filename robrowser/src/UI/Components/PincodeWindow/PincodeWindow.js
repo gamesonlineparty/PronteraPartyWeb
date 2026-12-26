@@ -12,6 +12,7 @@ import DB from 'DB/DBManager.js';
 import Renderer from 'Renderer/Renderer.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import { COMPACT_HEIGHT, fitScale } from 'UI/FitToScreen.js';
 import htmlText from './PincodeWindow.html?raw';
 import cssText from './PincodeWindow.css?raw';
 import 'UI/Elements/Elements.js';
@@ -100,14 +101,24 @@ function advanceVisualSeed() {
 	}
 }
 
+/** On a phone held sideways the background stays in sight around the window */
+PincodeWindow.screenShare = 0.8;
+
+function centre(component) {
+	const scale = fitScale(540, 365, Renderer.width, Renderer.height, PincodeWindow.screenShare);
+	const [width, height] = scale < 1 ? [540 * scale, 365 * scale] : [576, 358];
+
+	component._host.style.top = (Renderer.height - height) / 2 + 'px';
+	component._host.style.left = (Renderer.width - width) / 2 + 'px';
+}
+
 /**
  * Initialize UI
  */
 PincodeWindow.init = function init() {
 	const root = this.getRoot();
 
-	this._host.style.top = (Renderer.height - 358) / 2 + 'px';
-	this._host.style.left = (Renderer.width - 576) / 2 + 'px';
+	centre(this);
 
 	// Disable pass fields
 	root.querySelector('.pass').disabled = true;
@@ -192,6 +203,11 @@ PincodeWindow.onAppend = function onAppend() {
 		overlay.className = 'win_popup_overlay';
 		document.body.appendChild(overlay);
 		PincodeWindow._overlay = overlay;
+	}
+
+	// The screen may have turned since the last time
+	if (Renderer.height < COMPACT_HEIGHT) {
+		centre(this);
 	}
 
 	// Start rendering

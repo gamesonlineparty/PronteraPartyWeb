@@ -677,3 +677,57 @@
 	touch-action: none;
 	cursor: grab;
 }
+
+/* Phone held sideways: the places come from UI/MobileLayout.js, clear of the windows
+   and of the camera cutout. Two rows of tools at the top, from left to right:
+   [show/hide] [chat] [skill bar] [sit] [full screen]
+   [status icons] [targeting] [follow] [auto target] */
+#MobileUI.sideways #toggleUIButton,
+#MobileUI.sideways #topBar .buttons,
+#MobileUI.sideways #leftBar .buttons,
+#MobileUI.sideways #rightBar .buttons {
+	width: var(--tool-size);
+	height: var(--tool-size);
+	margin: 0;
+	padding: 0;
+	float: none;
+}
+#MobileUI.sideways .buttonBar br {
+	display: none;
+}
+#MobileUI.sideways #topBar,
+#MobileUI.sideways #leftBar,
+#MobileUI.sideways #rightBar {
+	display: flex;
+	gap: calc(var(--tool-step) - var(--tool-size));
+	right: auto;
+	bottom: auto;
+	transform: none;
+}
+#MobileUI.sideways #toggleUIButton,
+#MobileUI.sideways #rightBar {
+	left: var(--tools-x);
+}
+#MobileUI.sideways #toggleUIButton,
+#MobileUI.sideways #leftBar,
+#MobileUI.sideways #topBar {
+	top: var(--tools-y);
+}
+#MobileUI.sideways #leftBar {
+	left: calc(var(--tools-x) + var(--tool-step));
+}
+#MobileUI.sideways #topBar {
+	left: calc(var(--tools-x) + 4 * var(--tool-step));
+}
+#MobileUI.sideways #rightBar {
+	top: calc(var(--tools-y) + var(--tool-step));
+}
+#MobileUI.sideways .joystick-container {
+	left: var(--joystick-x);
+	top: var(--joystick-y);
+	bottom: auto;
+}
+#MobileUI.sideways #buttonContainer {
+	right: var(--pad-right);
+	bottom: var(--pad-bottom);
+}

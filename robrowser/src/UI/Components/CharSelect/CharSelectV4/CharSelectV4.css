@@ -27,6 +27,19 @@
 	padding-left: 5px;
 }
 
+/* Phone held sideways: CharSelectCommon.js scales this size to the screen */
+#CharSelectV4 .char_select_container.compact {
+	box-sizing: border-box;
+	flex-shrink: 0;
+	width: 1000px;
+	height: 515px;
+}
+#CharSelectV4 .compact .char_list,
+#CharSelectV4 .compact .charinfo {
+	height: 485px;
+	max-height: none;
+}
+
 /** Box **/
 #CharSelectV4 .char_list {
 	flex: 1;

@@ -21,6 +21,7 @@ import Client from 'Core/Client.js';
 import PACKETVER from 'Network/PacketVerManager.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import 'UI/Elements/Elements.js';
 import ContextMenu from 'UI/Components/ContextMenu/ContextMenu.js';
 import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
@@ -724,6 +725,7 @@ Guild.init = function init() {
 	if (lvlupBtn) {
 		_btnLevelUp = lvlupBtn;
 		_btnLevelUp.remove();
+		MobileLayout.placeLevelUp(_btnLevelUp, 2);
 		_btnLevelUp.addEventListener('click', () => {
 			if (_btnLevelUp.parentNode) {
 				_btnLevelUp.remove();

@@ -22,6 +22,7 @@ import Renderer from 'Renderer/Renderer.js';
 import Session from 'Engine/SessionStorage.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
+import MobileLayout from 'UI/MobileLayout.js';
 import Inventory from 'UI/Components/Inventory/Inventory.js';
 import Equipment from 'UI/Components/Equipment/Equipment.js';
 import PartyFriends from 'UI/Components/PartyFriends/PartyFriends.js';
@@ -257,8 +258,14 @@ export function createBasicInfo(config) {
 		const root = this.getRoot();
 		const hostRect = this._host.getBoundingClientRect();
 
-		this._host.style.top = `${Math.min(Math.max(0, _preferences.y), Renderer.height - hostRect.height)}px`;
-		this._host.style.left = `${Math.min(Math.max(0, _preferences.x), Renderer.width - hostRect.width)}px`;
+		const place = MobileLayout.place('BasicInfo', _preferences, Renderer.width, Renderer.height);
+
+		this._host.style.top = `${Math.min(Math.max(0, place.y), Renderer.height - hostRect.height)}px`;
+		this._host.style.left = `${Math.min(Math.max(0, place.x), Renderer.width - hostRect.width)}px`;
+		MobileLayout.follow('BasicInfo', {
+			position: () => (this.__active ? { x: this._host.offsetLeft, y: this._host.offsetTop } : null),
+			move: ({ x, y }) => Object.assign(this._host.style, { left: `${x}px`, top: `${y}px` })
+		});
 
 		this.magnet.TOP = _preferences.magnet_top;
 		this.magnet.BOTTOM = _preferences.magnet_bottom;
@@ -321,8 +328,12 @@ export function createBasicInfo(config) {
 		const inner = root.querySelector(innerId);
 		const buttons = root.querySelector('.buttons');
 
-		_preferences.x = parseInt(this._host.style.left, 10);
-		_preferences.y = parseInt(this._host.style.top, 10);
+		const { x, y } = MobileLayout.toSave('BasicInfo', {
+			x: parseInt(this._host.style.left, 10),
+			y: parseInt(this._host.style.top, 10)
+		});
+		_preferences.x = x;
+		_preferences.y = y;
 		_preferences.reduce = inner ? inner.classList.contains('small') : _preferences.reduce;
 		_preferences.buttons = buttons ? buttons.style.display !== 'none' : _preferences.buttons;
 		_preferences.magnet_top = this.magnet.TOP;
