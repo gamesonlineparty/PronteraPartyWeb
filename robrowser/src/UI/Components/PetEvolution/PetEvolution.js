@@ -19,6 +19,7 @@ import Inventory from 'UI/Components/Inventory/Inventory.js';
 import ItemInfo from 'UI/Components/ItemInfo/ItemInfo.js';
 import htmlText from './PetEvolution.html?raw';
 import cssText from './PetEvolution.css?raw';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Create Component
@@ -192,7 +193,7 @@ PetEvolution.SetInfo = function SetInfo(baseJobID) {
 		// Create amount span
 		const amountSpan = document.createElement('span');
 		amountSpan.className = 'evo_item_amount';
-		amountSpan.textContent = ` - ${mat.Amount} ea`;
+		amountSpan.textContent = ` - ${mat.Amount} ${translate('ea')}`;
 
 		// Append spans to row
 		row.appendChild(nameSpan);

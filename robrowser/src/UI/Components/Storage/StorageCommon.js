@@ -27,6 +27,7 @@ import InputBox from 'UI/Components/InputBox/InputBox.js';
 import ItemInfo from 'UI/Components/ItemInfo/ItemInfo.js';
 import CartItems from 'UI/Components/CartItems/CartItems.js';
 import Inventory from 'UI/Components/Inventory/Inventory.js';
+import { translate } from 'UI/GUI/Translate.js';
 
 export function createStorage(config) {
 	const {
@@ -662,7 +663,7 @@ export function createStorage(config) {
 			overlay.style.display = '';
 			overlay.style.top = `${itemEl.offsetTop - 10}px`;
 			overlay.style.left = `${itemEl.offsetLeft + 35}px`;
-			overlay.innerHTML = `${DB.getItemName(item)} ${item.count || 1} ea`;
+			overlay.innerHTML = `${DB.getItemName(item)} ${item.count || 1} ${translate('ea')}`;
 
 			if (item.IsIdentified) {
 				overlay.classList.remove('grey');

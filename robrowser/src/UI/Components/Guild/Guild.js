@@ -11,7 +11,7 @@
 import DB from 'DB/DBManager.js';
 import SkillInfo from 'DB/Skills/SkillInfo.js';
 import KEYS from 'Controls/KeyEventHandler.js';
-import MonsterTable from 'DB/Monsters/MonsterTable.js';
+import { getJobTitle } from 'DB/Jobs/JobTitle.js';
 import Session from 'Engine/SessionStorage.js';
 import Entity from 'Renderer/Entity/Entity.js';
 import SpriteRenderer from 'Renderer/SpriteRenderer.js';
@@ -1349,8 +1349,8 @@ Guild.setMember = function setMember(member) {
 
 	const jobCell = view.querySelector('.job');
 	if (jobCell) {
-		jobCell.textContent = MonsterTable[member.Job];
-		jobCell.title = MonsterTable[member.Job];
+		jobCell.textContent = getJobTitle(member.Job);
+		jobCell.title = getJobTitle(member.Job);
 	}
 	const levelCell = view.querySelector('.level');
 	if (levelCell) {

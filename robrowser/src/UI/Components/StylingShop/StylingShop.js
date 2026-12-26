@@ -21,7 +21,7 @@ import SpriteRenderer from 'Renderer/SpriteRenderer.js';
 import Camera from 'Renderer/Camera.js';
 import Entity from 'Renderer/Entity/Entity.js';
 import Session from 'Engine/SessionStorage.js';
-import MonsterTable from 'DB/Monsters/MonsterTable.js';
+import { getJobTitle } from 'DB/Jobs/JobTitle.js';
 import { isDoram } from 'DB/Jobs/JobClassification.js';
 import UIManager from 'UI/UIManager.js';
 import GUIComponent from 'UI/GUIComponent.js';
@@ -957,7 +957,7 @@ function refresh() {
 
 	if (_visible === TAB.COSTUME) {
 		const job = _tabs[TAB.COSTUME].display.job;
-		_tabs[TAB.COSTUME].el.querySelector('.jobname').textContent = MonsterTable[job] || '';
+		_tabs[TAB.COSTUME].el.querySelector('.jobname').textContent = getJobTitle(job) || '';
 	}
 }
 

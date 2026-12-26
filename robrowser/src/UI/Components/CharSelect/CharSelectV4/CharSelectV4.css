@@ -143,6 +143,10 @@
 #CharSelectV4 .charinfo .job {
 	left: 60px;
 	top: 105px;
+	width: 122px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 #CharSelectV4 .charinfo .lvl {
 	left: 60px;

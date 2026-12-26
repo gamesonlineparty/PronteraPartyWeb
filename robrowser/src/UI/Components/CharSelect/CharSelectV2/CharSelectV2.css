@@ -102,6 +102,10 @@
 #CharSelectV2 .charinfo .job {
 	left: 52px;
 	top: 18px;
+	width: 105px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 #CharSelectV2 .charinfo .lvl {
 	left: 52px;

@@ -123,6 +123,10 @@
 #CharSelectV3 .charinfo .job {
 	left: 95px;
 	top: 12px;
+	width: 110px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
 }
 #CharSelectV3 .charinfo .lvl {
 	left: 95px;

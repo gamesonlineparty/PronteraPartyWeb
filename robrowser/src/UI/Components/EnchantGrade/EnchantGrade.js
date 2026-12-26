@@ -24,6 +24,7 @@ import ItemCompare from 'UI/Components/ItemCompare/ItemCompare.js';
 import ItemInfo from 'UI/Components/ItemInfo/ItemInfo.js';
 import htmlText from './EnchantGrade.html?raw';
 import cssText from './EnchantGrade.css?raw';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Create Component
@@ -558,7 +559,7 @@ function onEnchantGradeUIUpdateMaterials(pkt) {
 
 			const matAmount = root.querySelector('.BED_container .additonal_mat_amount');
 			if (matAmount) {
-				matAmount.textContent = `${totalBlessing} ea`;
+				matAmount.textContent = `${totalBlessing} ${translate('ea')}`;
 			}
 		}
 
@@ -771,7 +772,7 @@ function onResetBlessing() {
 
 	const matAmount = root.querySelector('.BED_container .additonal_mat_amount');
 	if (matAmount) {
-		matAmount.textContent = `${EnchantGrade_currentBlessing} ea`;
+		matAmount.textContent = `${EnchantGrade_currentBlessing} ${translate('ea')}`;
 	}
 }
 

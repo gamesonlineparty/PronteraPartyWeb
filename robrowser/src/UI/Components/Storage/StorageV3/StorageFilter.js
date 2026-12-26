@@ -16,6 +16,7 @@ import 'UI/Elements/Elements.js';
 import ItemInfo from 'UI/Components/ItemInfo/ItemInfo.js';
 import htmlText from './StorageFilter.html?raw';
 import cssText from './StorageFilter.css?raw';
+import { translate } from 'UI/GUI/Translate.js';
 
 class StorageFilter extends GUIComponent {
 	constructor(tabId) {
@@ -203,7 +204,7 @@ class StorageFilter extends GUIComponent {
 			overlay.style.display = '';
 			overlay.style.top = `${itemEl.offsetTop - 10}px`;
 			overlay.style.left = `${itemEl.offsetLeft + 35}px`;
-			overlay.innerHTML = `${DB.getItemName(item)} ${item.count || 1} ea`;
+			overlay.innerHTML = `${DB.getItemName(item)} ${item.count || 1} ${translate('ea')}`;
 
 			if (item.IsIdentified) {
 				overlay.classList.remove('grey');

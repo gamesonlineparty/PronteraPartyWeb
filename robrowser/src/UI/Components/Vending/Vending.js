@@ -27,6 +27,7 @@ import cssText from './Vending.css?raw';
 import Renderer from 'Renderer/Renderer.js';
 import Inventory from 'UI/Components/Inventory/Inventory.js';
 import BasicInfo from 'UI/Components/BasicInfo/BasicInfo.js';
+import { translate } from 'UI/GUI/Translate.js';
 
 const Vending = new GUIComponent('Vending', cssText);
 
@@ -856,7 +857,7 @@ function onItemOver() {
 	overlay.style.display = '';
 	overlay.style.top = `${this.offsetTop - 20}px`;
 	overlay.style.left = `${this.offsetLeft - 10}px`;
-	overlay.textContent = `${DB.getItemName(item)} ${item.count || 1} ea`;
+	overlay.textContent = `${DB.getItemName(item)} ${item.count || 1} ${translate('ea')}`;
 }
 
 function onItemOut() {

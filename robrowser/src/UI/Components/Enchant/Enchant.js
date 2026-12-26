@@ -24,6 +24,7 @@ import Inventory from 'UI/Components/Inventory/Inventory.js';
 import KEYS from 'Controls/KeyEventHandler.js';
 import htmlText from './Enchant.html?raw';
 import cssText from './Enchant.css?raw';
+import { translate } from 'UI/GUI/Translate.js';
 
 const Enchant = new GUIComponent('Enchant', cssText);
 
@@ -953,7 +954,7 @@ function renderItemList() {
 	if (!EnchantState.group) {
 		const empty = document.createElement('div');
 		empty.className = 'item_list_empty';
-		empty.textContent = 'Enchant data missing.';
+		empty.textContent = translate('Enchant data missing.');
 		list.appendChild(empty);
 		return;
 	}
@@ -986,7 +987,7 @@ function renderItemList() {
 	if (!candidates.length) {
 		const empty = document.createElement('div');
 		empty.className = 'item_list_empty';
-		empty.textContent = 'No enchantable items.';
+		empty.textContent = translate('No enchantable items.');
 		list.appendChild(empty);
 		return;
 	}
@@ -1059,7 +1060,7 @@ function renderSlots() {
 	if (!empty) {
 		empty = document.createElement('div');
 		empty.className = 'slot_empty';
-		empty.textContent = 'Select an item';
+		empty.textContent = translate('Select an item');
 		list.appendChild(empty);
 	}
 	const hasItem = !!(EnchantState.item && EnchantState.group);
@@ -1365,33 +1366,33 @@ function refreshUI() {
 
 function validateItem(item) {
 	if (!EnchantState.group) {
-		return { ok: false, message: 'Enchant data missing for this group.' };
+		return { ok: false, message: translate('Enchant data missing for this group.') };
 	}
 	if (!item) {
-		return { ok: false, message: 'Invalid item.' };
+		return { ok: false, message: translate('Invalid item.') };
 	}
 	if (item.WearState) {
-		return { ok: false, message: 'Item must be in inventory.' };
+		return { ok: false, message: translate('Item must be in inventory.') };
 	}
 	if ((item.equipSwitch && item.equipSwitch > 0) || (item.EquipSwitch && item.EquipSwitch > 0)) {
-		return { ok: false, message: 'Item cannot be in equipment switch.' };
+		return { ok: false, message: translate('Item cannot be in equipment switch.') };
 	}
 	if (item.attribute && item.attribute !== 0) {
-		return { ok: false, message: 'Item attribute must be normal.' };
+		return { ok: false, message: translate('Item attribute must be normal.') };
 	}
 	if (!isTargetItem(item, EnchantState.group)) {
-		return { ok: false, message: 'Item is not valid for this enchant group.' };
+		return { ok: false, message: translate('Item is not valid for this enchant group.') };
 	}
 	const refine = item.RefiningLevel || item.refiningLevel || 0;
 	if (refine < EnchantState.group.condition.minRefine) {
-		return { ok: false, message: 'Refine level too low.' };
+		return { ok: false, message: translate('Refine level too low.') };
 	}
 	const grade = getItemGrade(item);
 	if (grade < EnchantState.group.condition.minGrade) {
-		return { ok: false, message: 'Enchant grade too low.' };
+		return { ok: false, message: translate('Enchant grade too low.') };
 	}
 	if (!EnchantState.group.allowRandomOption && hasRandomOptions(item)) {
-		return { ok: false, message: 'Random options not allowed.' };
+		return { ok: false, message: translate('Random options not allowed.') };
 	}
 	return { ok: true };
 }
@@ -1563,7 +1564,7 @@ function onRequestAction() {
 		return;
 	}
 	if (!EnchantState.group || !EnchantState.item) {
-		setStatus('Select an item first.', true);
+		setStatus(translate('Select an item first.'), true);
 		return;
 	}
 	let pkt;
@@ -1572,7 +1573,7 @@ function onRequestAction() {
 
 	if (EnchantState.action === 'random') {
 		if (slotNum === null) {
-			setStatus('No available enchant slot.', true);
+			setStatus(translate('No available enchant slot.'), true);
 			return;
 		}
 		pkt = new PACKET.CZ.REQUEST_RANDOM_ENCHANT();
@@ -1580,14 +1581,14 @@ function onRequestAction() {
 		pkt.index = itemIndex;
 	} else if (EnchantState.action === 'perfect') {
 		if (slotNum === null || !EnchantState.selectedPerfect) {
-			setStatus('Select a perfect enchant.', true);
+			setStatus(translate('Select a perfect enchant.'), true);
 			return;
 		}
 		const slotData = EnchantState.group.slots[slotNum];
 		const perfectEntry = slotData ? slotData.perfect[EnchantState.selectedPerfect] : null;
 		const perfectId = perfectEntry ? perfectEntry.id || DB.getItemIdfromBase(perfectEntry.base) : 0;
 		if (!perfectEntry || !perfectId) {
-			setStatus('Invalid perfect enchant selection.', true);
+			setStatus(translate('Invalid perfect enchant selection.'), true);
 			return;
 		}
 		pkt = new PACKET.CZ.REQUEST_PERFECT_ENCHANT();
@@ -1596,7 +1597,7 @@ function onRequestAction() {
 		pkt.ITID = perfectId;
 	} else if (EnchantState.action === 'upgrade') {
 		if (slotNum === null) {
-			setStatus('Select an upgrade slot.', true);
+			setStatus(translate('Select an upgrade slot.'), true);
 			return;
 		}
 		pkt = new PACKET.CZ.REQUEST_UPGRADE_ENCHANT();
@@ -1627,7 +1628,7 @@ function onRequestAction() {
 		btn.disabled = true;
 	});
 	Network.sendPacket(pkt);
-	setStatus('Request sent...', false);
+	setStatus(translate('Request sent...'), false);
 }
 
 function applyEnchantResult(item, action, slotNum, itid) {
@@ -1671,7 +1672,7 @@ function onEnchantResult(pkt) {
 
 function onRequestClose() {
 	if (EnchantState.pendingLock) {
-		setStatus('Request in progress...', false);
+		setStatus(translate('Request in progress...'), false);
 		return;
 	}
 	if (PACKETVER.value >= 20211103) {

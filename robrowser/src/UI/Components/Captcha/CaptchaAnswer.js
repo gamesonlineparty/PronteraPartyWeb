@@ -16,6 +16,7 @@ import DB from 'DB/DBManager.js';
 import 'UI/Elements/Elements.js';
 import htmlText from './CaptchaAnswer.html?raw';
 import cssText from './CaptchaAnswer.css?raw';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Create Component
@@ -164,7 +165,7 @@ CaptchaAnswer.onRemove = function onRemove() {
 	}
 	const retryCount = root.querySelector('.retry_count');
 	if (retryCount) {
-		retryCount.textContent = 'Remaining chance: 0';
+		retryCount.textContent = translate('Remaining chance: 0');
 	}
 	const timerText = root.querySelector('.timer_text');
 	if (timerText) {

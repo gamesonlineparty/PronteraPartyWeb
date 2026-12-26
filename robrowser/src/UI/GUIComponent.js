@@ -24,6 +24,7 @@ import { MouseMode, frozenBy, setupMouseMode, setupShadowCursorEvents } from 'UI
 import { setupScrollbars } from 'UI/GUI/Scrollbars.js';
 import { parseHTML, processAllDataAttrs, processDataAttrs } from 'UI/GUI/DataAttrs.js';
 import { createUIProxy } from 'UI/GUI/UIProxy.js';
+import { translateNode } from 'UI/GUI/Translate.js';
 
 const _supportsAdoptedSheets =
 	typeof CSSStyleSheet !== 'undefined' &&
@@ -168,6 +169,7 @@ class GUIComponent {
 		// Render component content (subclass provides this)
 		if (this.render) {
 			this._container.innerHTML = this.render();
+			translateNode(this._container);
 		}
 
 		// Process legacy data-* attributes (background, hover, down, text, etc.)

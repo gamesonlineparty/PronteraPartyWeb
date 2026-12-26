@@ -16,6 +16,7 @@ import GUIComponent from 'UI/GUIComponent.js';
 import 'UI/Elements/Elements.js';
 import htmlText from './InputBox.html?raw';
 import cssText from './InputBox.css?raw';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Create InputBox component
@@ -171,7 +172,7 @@ InputBox.setType = function setType(type, isPersistent, defaultVal, itemId = nul
 		case 'price':
 			innerRoot.classList.add('number');
 			if (textEl) {
-				textEl.textContent = 'Input Price';
+				textEl.textContent = translate('Input Price');
 			}
 			if (input) {
 				input.type = 'text';
@@ -192,7 +193,7 @@ InputBox.setType = function setType(type, isPersistent, defaultVal, itemId = nul
 		case 'shopname':
 			innerRoot.classList.remove('number');
 			if (textEl) {
-				textEl.textContent = 'Input your Shop Name';
+				textEl.textContent = translate('Input your Shop Name');
 			}
 			if (input) {
 				input.type = 'text';

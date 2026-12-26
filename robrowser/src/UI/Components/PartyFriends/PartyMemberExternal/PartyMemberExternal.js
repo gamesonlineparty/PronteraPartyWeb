@@ -21,6 +21,7 @@ import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
 import Session from 'Engine/SessionStorage.js';
 import WhisperBox from 'UI/Components/WhisperBox/WhisperBox.js';
 import PartyFriends from 'UI/Components/PartyFriends/PartyFriends.js';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Create Component
@@ -142,7 +143,7 @@ PartyMemberExternal.init = function init() {
 		}
 
 		// Remove small party window
-		ContextMenu.addElement('Remove small party window', () => {
+		ContextMenu.addElement(translate('Remove small party window'), () => {
 			self._closedByUser = true;
 			self.remove();
 		});

@@ -15,7 +15,7 @@ import GUIComponent from 'UI/GUIComponent.js';
 import KEYS from 'Controls/KeyEventHandler.js';
 import Network from 'Network/NetworkManager.js';
 import PACKET from 'Network/PacketStructure.js';
-import MonsterTable from 'DB/Monsters/MonsterTable.js';
+import { getJobTitle } from 'DB/Jobs/JobTitle.js';
 import { AGENCY_PATH, basicButton, message, paintImage, textWidth, tooltips, wrapText } from './AgencyWidgets.js';
 import 'UI/Elements/Elements.js';
 import htmlText from './AgencyJoinRequest.html?raw';
@@ -124,7 +124,7 @@ AgencyJoinRequest.show = function show(request) {
 
 	const job = root.querySelector('.job');
 	paintImage(job, `renewalparty/icon_jobs_${request.job}.bmp`);
-	job.dataset.tooltip = MonsterTable[request.job] || '';
+	job.dataset.tooltip = getJobTitle(request.job) || '';
 
 	const level = root.querySelector('.level');
 	level.textContent = String(request.level);

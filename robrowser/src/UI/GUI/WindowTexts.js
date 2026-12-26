@@ -1,0 +1,367 @@
+/**
+ * UI/GUI/WindowTexts.js
+ *
+ * Texts written in the HTML and JS of the windows, for which the client's
+ * msgstringtable has no line, in the languages of the page.
+ * A text that has a line belongs in <ui-text msg> or data-text instead.
+ *
+ * This file is part of ROBrowser, (http://www.robrowser.com/).
+ */
+
+/** English, Portuguese, Spanish */
+export const WINDOW_TEXTS = [
+	// Basic information
+	['Base Lv.', 'Nv. Base', 'Nv. Base'],
+	['Job Lv.', 'Nv. Classe', 'Nv. Clase'],
+	['Weight :', 'Peso :', 'Peso :'],
+	['Lv.', 'Nv.', 'Nv.'],
+	['/ Lv.', '/ Nv.', '/ Nv.'],
+	['Status (Alt + A)', 'Atributos (Alt + A)', 'Atributos (Alt + A)'],
+	['Equip (Alt + Q)', 'Equipamento (Alt + Q)', 'Equipo (Alt + Q)'],
+	['SkillTree (Alt + S)', 'Habilidades (Alt + S)', 'Habilidades (Alt + S)'],
+	['Inventory (Alt + E)', 'Inventário (Alt + E)', 'Inventario (Alt + E)'],
+	['Party (Alt + Z)', 'Grupo (Alt + Z)', 'Grupo (Alt + Z)'],
+	['Guild (Alt + G)', 'Clã (Alt + G)', 'Gremio (Alt + G)'],
+	['Battleground', 'Campo de Batalha', 'Campo de batalla'],
+	['Quest List (Alt + U)', 'Missões (Alt + U)', 'Misiones (Alt + U)'],
+	["World Map (Ctrl + ')", "Mapa-múndi (Ctrl + ')", "Mapamundi (Ctrl + ')"],
+	['Navigation', 'Navegação', 'Navegación'],
+	['Option (Esc)', 'Opções (Esc)', 'Opciones (Esc)'],
+	['Bank (Ctrl + B)', 'Banco (Ctrl + B)', 'Banco (Ctrl + B)'],
+	['Mail', 'Correio', 'Correo'],
+	['Achievement', 'Conquistas', 'Logros'],
+	['Tipbox (Alt + D)', 'Dicas (Alt + D)', 'Consejos (Alt + D)'],
+	['ShortCut Description', 'Lista de atalhos', 'Lista de atajos'],
+	['Attendance Check', 'Lista de presença', 'Lista de asistencia'],
+	["Adventurer's Agency (Ctrl + Z)", 'Agência de Aventureiros (Ctrl + Z)', 'Agencia de aventureros (Ctrl + Z)'],
+	['Adventure Guide', 'Guia de Aventura', 'Guía de aventura'],
+	['Reputation Status', 'Reputação', 'Reputación'],
+
+	// Captcha
+	['Remaining chance: 3', 'Tentativas restantes: 3', 'Intentos restantes: 3'],
+	['Remaining chance: 0', 'Tentativas restantes: 0', 'Intentos restantes: 0'],
+	['Captcha Answer', 'Resposta do captcha', 'Respuesta del captcha'],
+	['No file selected', 'Nenhum arquivo escolhido', 'Ningún archivo elegido'],
+
+	// Items, cart, storage and shops
+	['Num:', 'Qtd.:', 'Cant.:'],
+	['Weight:', 'Peso:', 'Peso:'],
+	['Weigth:', 'Peso:', 'Peso:'],
+	['ea', 'un.', 'ud.'],
+	['Cart Decoration', 'Decoração do carrinho', 'Decoración del carrito'],
+	['Item Filter', 'Filtro de itens', 'Filtro de objetos'],
+	['Use', 'Usáveis', 'Consumibles'],
+	['Armor', 'Armaduras', 'Armaduras'],
+	['Weapon', 'Armas', 'Armas'],
+	['Ammo', 'Munição', 'Munición'],
+	['Card', 'Cartas', 'Cartas'],
+	['Etc', 'Etc.', 'Etc.'],
+	['Upgrade', 'Melhorar', 'Mejorar'],
+	['Downgrade', 'Reduzir', 'Reducir'],
+	['Trade :', 'Negociação :', 'Intercambio :'],
+	["]'s Points:", ']: pontos', ']: puntos'],
+	['Point(s)', 'ponto(s)', 'punto(s)'],
+	['Point', 'Pontos', 'Puntos'],
+	['Price limit: %s Zeny', 'Limite de preço: %s Zeny', 'Límite de precio: %s Zeny'],
+	['Type', 'Tipo', 'Tipo'],
+	['Item', 'Item', 'Objeto'],
+	['Input number', 'Digite a quantidade', 'Escribe la cantidad'],
+	['Input Price', 'Digite o preço', 'Escribe el precio'],
+	['Input your Shop Name', 'Digite o nome da loja', 'Escribe el nombre de la tienda'],
+
+	// Cash shop
+	['Sell List', 'À venda', 'En venta'],
+	['Buy List', 'Carrinho', 'Carrito'],
+	['Charging', 'Recarregar', 'Recargar'],
+	['Free Points', 'Cash gratuito', 'Cash gratuito'],
+	['Use Free Points', 'Usar cash gratuito', 'Usar cash gratuito'],
+	['Cash Point', 'Pontos de Cash', 'Puntos de Cash'],
+	['Purchase', 'Comprar', 'Comprar'],
+	['New', 'Novidades', 'Novedades'],
+	['Popular', 'Popular', 'Popular'],
+	['Limited Sale', 'Venda limitada', 'Venta limitada'],
+	['Rental Equipment', 'Equipamento de aluguel', 'Equipo de alquiler'],
+	['Permanent Equipment', 'Equipamento permanente', 'Equipo permanente'],
+	['Scrolls', 'Pergaminhos', 'Pergaminos'],
+	['Consumables', 'Consumíveis', 'Consumibles'],
+	['Other', 'Outros', 'Otros'],
+	['Account Limited', 'Limitado por conta', 'Limitado por cuenta'],
+	['Item Search', 'Buscar item', 'Buscar objeto'],
+	['Max Quantity 99!', 'A quantidade máxima é 99!', '¡La cantidad máxima es 99!'],
+	['Minimum Quantity 1!', 'A quantidade mínima é 1!', '¡La cantidad mínima es 1!'],
+	['8 Items can only be stored in cart!', 'O carrinho só aceita 8 itens!', '¡El carrito solo admite 8 objetos!'],
+	['No item in cart!', 'O carrinho está vazio!', '¡El carrito está vacío!'],
+	['No items found in auction search', 'Nenhum item encontrado', 'No se encontró ningún objeto'],
+	['Successfully done buying items from cash shop!', 'Compra concluída!', '¡Compra completada!'],
+	['Insuficient cash points or kafra points!', 'Pontos de Cash insuficientes!', '¡Puntos de Cash insuficientes!'],
+	['You dont have enough Kafra Points!', 'Cash gratuito insuficiente!', '¡Cash gratuito insuficiente!'],
+	['You are over youre weight limit!', 'Você passou do limite de peso!', '¡Superaste el límite de peso!'],
+	['Something went wrong while using cashshop!', 'Ocorreu um erro na loja!', '¡Ocurrió un error en la tienda!'],
+	[
+		'Are you sure you want to buy this items?',
+		'Tem certeza de que quer comprar estes itens?',
+		'¿Seguro que quieres comprar estos objetos?'
+	],
+
+	// Roulette and attendance
+	['Roulette', 'Roleta da Sorte', 'Ruleta de la suerte'],
+	['Points:', 'Pontos:', 'Puntos:'],
+	['Spin', 'Girar', 'Girar'],
+	['Info', 'Info', 'Info'],
+	['Get Prize', 'Pegar prêmio', 'Recoger premio'],
+	['Result:', 'Resultado:', 'Resultado:'],
+	['Check Reward', 'Ver prêmio', 'Ver premio'],
+	['Day', 'Dia', 'Día'],
+	['Close', 'Fechar', 'Cerrar'],
+	[
+		'Currently there is no attendance check event.',
+		'Não há evento de presença no momento.',
+		'No hay evento de asistencia en este momento.'
+	],
+
+	// Chat
+	['message log settings', 'configurar mensagens', 'configurar mensajes'],
+	['All on', 'Ligar tudo', 'Activar todo'],
+	['Title :', 'Título :', 'Título :'],
+	['Limit :', 'Limite :', 'Límite :'],
+	['Type :', 'Tipo :', 'Tipo :'],
+	['Restrict :', 'Restrição :', 'Restricción :'],
+	['Sign :', 'Senha :', 'Clave :'],
+	['Message', 'Mensagem', 'Mensaje'],
+
+	// Enchant
+	['Dress Room', 'Provador', 'Probador'],
+	['Enchant', 'Encantar', 'Encantar'],
+	['Perfect', 'Perfeito', 'Perfecto'],
+	['Reset', 'Limpar', 'Limpiar'],
+	['TAX', 'TAXA', 'TASA'],
+	['Uses the next available slot.', 'Usa o próximo espaço livre.', 'Usa el siguiente espacio libre.'],
+	[
+		'Resets all enchant slots.',
+		'Limpa todos os espaços de encantamento.',
+		'Limpia todos los espacios de encantamiento.'
+	],
+	['Enchant data missing.', 'Faltam os dados do encantamento.', 'Faltan los datos del encantamiento.'],
+	['No enchantable items.', 'Nenhum item para encantar.', 'Ningún objeto para encantar.'],
+	['Select an item', 'Escolha um item', 'Elige un objeto'],
+	['Select an item first.', 'Escolha um item primeiro.', 'Elige un objeto primero.'],
+	['No available enchant slot.', 'Nenhum espaço de encantamento livre.', 'Ningún espacio de encantamiento libre.'],
+	['Select a perfect enchant.', 'Escolha um encantamento perfeito.', 'Elige un encantamiento perfecto.'],
+	['Invalid perfect enchant selection.', 'Encantamento perfeito inválido.', 'Encantamiento perfecto no válido.'],
+	['Select an upgrade slot.', 'Escolha o espaço para melhorar.', 'Elige el espacio que quieres mejorar.'],
+	['Request sent...', 'Pedido enviado...', 'Solicitud enviada...'],
+	['Request in progress...', 'Pedido em andamento...', 'Solicitud en curso...'],
+	['Invalid item.', 'Item inválido.', 'Objeto no válido.'],
+	['Enchant data missing for this group.', 'Faltam os dados deste grupo.', 'Faltan los datos de este grupo.'],
+	['Item must be in inventory.', 'O item precisa estar no inventário.', 'El objeto debe estar en el inventario.'],
+	[
+		'Item cannot be in equipment switch.',
+		'O item não pode estar na troca de equipamento.',
+		'El objeto no puede estar en el cambio de equipo.'
+	],
+	[
+		'Item attribute must be normal.',
+		'O item não pode ter propriedade elemental.',
+		'El objeto no puede tener propiedad elemental.'
+	],
+	[
+		'Item is not valid for this enchant group.',
+		'Este item não serve para este encantamento.',
+		'Este objeto no sirve para este encantamiento.'
+	],
+	['Refine level too low.', 'Refino baixo demais.', 'Refinamiento demasiado bajo.'],
+	['Enchant grade too low.', 'Grau baixo demais.', 'Grado demasiado bajo.'],
+	[
+		'Random options not allowed.',
+		'O item não pode ter opções aleatórias.',
+		'El objeto no puede tener opciones aleatorias.'
+	],
+
+	// Equipment
+	['Default', 'Padrão', 'Normal'],
+	['Color', 'Cor', 'Color'],
+	['Hidden', 'Oculto', 'Oculto'],
+
+	// Graphics and sound
+	['Basic', 'Básico', 'Básico'],
+	['Advanced', 'Avançado', 'Avanzado'],
+	['Details', 'Detalhes', 'Detalles'],
+	['Resolution', 'Resolução', 'Resolución'],
+	['Full Screen', 'Tela cheia', 'Pantalla completa'],
+	['Cursor', 'Cursor', 'Cursor'],
+	['Show official cursor', 'Usar o cursor do jogo', 'Usar el cursor del juego'],
+	['FPS Limit', 'Limite de FPS', 'Límite de FPS'],
+	['Match display', 'Igual à tela', 'Igual a la pantalla'],
+	['FPS Display', 'Mostrar FPS', 'Mostrar FPS'],
+	['Pixel Perfect Sprites', 'Sprites nítidos', 'Sprites nítidos'],
+	['Force nearest neighbor filtering', 'Sem suavizar os pixels', 'Sin suavizar los píxeles'],
+	[
+		'Force nearest neighbor filtering for pixel-perfect sprite rendering',
+		'Desenha os sprites sem suavizar os pixels',
+		'Dibuja los sprites sin suavizar los píxeles'
+	],
+	['Bloom', 'Brilho', 'Resplandor'],
+	['Add a glowing bloom effect to bright areas', 'Faz as áreas claras brilharem', 'Hace brillar las zonas claras'],
+	['Intensity:', 'Intensidade:', 'Intensidad:'],
+	['Blur', 'Desfoque', 'Desenfoque'],
+	['Apply a blur effect to the screen', 'Desfoca a tela', 'Desenfoca la pantalla'],
+	['Area:', 'Área:', 'Área:'],
+	['Contr. Adapt. Sharp. (CAS)', 'Nitidez adaptável (CAS)', 'Nitidez adaptable (CAS)'],
+	['Contrast Adaptive Sharpening for enhanced details', 'Realça os detalhes', 'Realza los detalles'],
+	['Contrast:', 'Contraste:', 'Contraste:'],
+	['Sharpening:', 'Nitidez:', 'Nitidez:'],
+	['Fast Approximate Anti-Aliasing for smoother edges', 'Suaviza as bordas', 'Suaviza los bordes'],
+	['Edge Threshold:', 'Limiar:', 'Umbral:'],
+	['Cartoon', 'Desenho animado', 'Dibujo animado'],
+	['Cartoon rendering effect for stylized visuals', 'Visual de desenho animado', 'Aspecto de dibujo animado'],
+	['Power:', 'Força:', 'Fuerza:'],
+	['Edge Slope:', 'Curva:', 'Curva:'],
+	['Vibrance', 'Cores vivas', 'Colores vivos'],
+	['Increase color intensity and saturation', 'Deixa as cores mais fortes', 'Hace los colores más intensos'],
+	['Performance Mode', 'Modo desempenho', 'Modo rendimiento'],
+	[
+		'Hide objects outside the viewing area, enable downsampling rendering and others to improve performance',
+		'Esconde o que está longe e reduz a qualidade para o jogo ficar mais rápido',
+		'Oculta lo que está lejos y reduce la calidad para que el juego vaya más rápido'
+	],
+	['Culling Area:', 'Área visível:', 'Área visible:'],
+	['See-through Occluders', 'Ver através de objetos', 'Ver a través de objetos'],
+	[
+		'Make buildings and trees blocking the view of your character see-through (not in first person). Dither is cheaper, Alpha looks smoother.',
+		'Deixa transparentes os prédios e as árvores na frente do personagem (menos em primeira pessoa). Pontilhado é mais leve; Transparente é mais suave.',
+		'Vuelve transparentes los edificios y árboles delante del personaje (salvo en primera persona). Punteado es más ligero; Transparente es más suave.'
+	],
+	['Off', 'Desligado', 'Desactivado'],
+	['on', 'ligado', 'activado'],
+	['Dither (fast)', 'Pontilhado (leve)', 'Punteado (ligero)'],
+	['Alpha (smooth)', 'Transparente (suave)', 'Transparente (suave)'],
+	['Opacity:', 'Opacidade:', 'Opacidad:'],
+	['Reset to Default Values', 'Restaurar o padrão', 'Restaurar valores'],
+
+	// Guild, homunculus, mercenary and pet
+	['Join a guild or start your own!', 'Entre em um clã ou crie o seu!', '¡Únete a un gremio o crea el tuyo!'],
+	['Skill Points:', 'Pts de Talento:', 'Pts de habilidad:'],
+	['Homunculus Info', 'Homúnculo', 'Homúnculo'],
+	['Mercenary Info', 'Mercenário', 'Mercenario'],
+	['Name', 'Nome', 'Nombre'],
+	['Level', 'Nível', 'Nivel'],
+	['Hunger', 'Fome', 'Hambre'],
+	['Intimacy', 'Lealdade', 'Lealtad'],
+	['Time Left', 'Tempo', 'Tiempo'],
+	['Kills', 'Abates', 'Bajas'],
+	['Faith', 'Fé', 'Fe'],
+	['Accessory', 'Acessório', 'Accesorio'],
+	['Equipped', 'Equipado', 'Equipado'],
+	['< Command >', '< Comando >', '< Comando >'],
+	['Remove small party window', 'Fechar janela pequena do grupo', 'Cerrar ventana pequeña del grupo'],
+
+	// Quests and maps
+	['title', 'título', 'título'],
+	['summary', 'resumo', 'resumen'],
+	['objective', 'objetivo', 'objetivo'],
+	['monster', 'monstro', 'monstruo'],
+	['killed', 'abatidos', 'abatidos'],
+	['limited', 'prazo', 'plazo'],
+	['Quest Information', 'Informações da missão', 'Información de la misión'],
+	['Show Quest', 'Mostrar missão', 'Mostrar misión'],
+	['Description', 'Descrição', 'Descripción'],
+	['Monster', 'Monstro', 'Monstruo'],
+	['Monsters', 'Monstros', 'Monstruos'],
+	['No monster data', 'Sem dados de monstros', 'Sin datos de monstruos'],
+	['Reward', 'Recompensa', 'Recompensa'],
+	['JEXP', 'EXP de Classe', 'EXP de Clase'],
+	['GROUP:', 'GRUPO:', 'GRUPO:'],
+	['service', 'serviço', 'servicio'],
+	['Minimize', 'Minimizar', 'Minimizar'],
+
+	// Shortcuts and gamepad
+	['Shortcut key setting window', 'Configurar teclas de atalho', 'Configurar atajos de teclado'],
+	['Hotkey Guide', 'Guia de atalhos', 'Guía de atajos'],
+	['Hotkeys (F1 ~ F9)', 'Atalhos (F1 ~ F9)', 'Atajos (F1 ~ F9)'],
+	['Screenshot', 'Captura de tela', 'Captura de pantalla'],
+	['Move', 'Mover', 'Mover'],
+	['Rotate', 'Girar', 'Rotar'],
+	['Set shortcut', 'Definir atalho', 'Definir atajo'],
+	['Skill Bar', 'Barras', 'Barras'],
+	['Interface', 'Interface', 'Interfaz'],
+	['Gamepad', 'Controle', 'Mando'],
+	['Basic Info', 'Informações básicas', 'Información básica'],
+	['Character Info', 'Atributos', 'Atributos'],
+	['Skill List', 'Habilidades', 'Habilidades'],
+	['Skill Tree', 'Árvore de habilidades', 'Árbol de habilidades'],
+	['view skill info', 'ver detalhes', 'ver detalles'],
+	['1st', '1ª', '1.ª'],
+	['2nd', '2ª', '2.ª'],
+	['3rd', '3ª', '3.ª'],
+	['4th', '4ª', '4.ª'],
+	['Emotion List', 'Emoções', 'Emociones'],
+	['Friends List', 'Amigos', 'Amigos'],
+	['Party Window', 'Grupo', 'Grupo'],
+	['Pet Info', 'Mascote', 'Mascota'],
+	['Chat Room', 'Sala de chat', 'Sala de chat'],
+	['Cart Window', 'Carrinho', 'Carrito'],
+	['Item Window', 'Inventário', 'Inventario'],
+	['World Map', 'Mapa-múndi', 'Mapamundi'],
+	['Guild Info', 'Clã', 'Gremio'],
+	['Homunculus State', 'Estado do homúnculo', 'Estado del homúnculo'],
+	['Mercenary State', 'Estado do mercenário', 'Estado del mercenario'],
+	['Sit/Stand', 'Sentar/Levantar', 'Sentarse/Levantarse'],
+	['Short Cuts', 'Atalhos', 'Atajos'],
+	['Chat Bar Size', 'Tamanho do chat', 'Tamaño del chat'],
+	['Skill Bar Size', 'Tamanho da barra', 'Tamaño de la barra'],
+	['Tip Box', 'Dicas', 'Consejos'],
+	['Quest', 'Missões', 'Misiones'],
+	['Bank', 'Banco', 'Banco'],
+	['Memorial Dungeon', 'Instância', 'Instancia'],
+	['Equipment Attributes', 'Atributos do equipamento', 'Atributos del equipo'],
+	['Attack Target Mode', 'Escolha do alvo', 'Elección del objetivo'],
+	['Lowest HP', 'Menos HP', 'Menos HP'],
+	['Closest', 'Mais perto', 'Más cercano'],
+	['Quick-Cast Mode', 'Conjuração rápida', 'Lanzamiento rápido'],
+	['Release Mode', 'Ao soltar', 'Al soltar'],
+	['Instant Mode', 'Imediato', 'Inmediato'],
+	['Mouse Move', 'Mover o mouse', 'Mover el ratón'],
+	['Sensitivity:', 'Sensibilidade:', 'Sensibilidad:'],
+	['Disable Virtual Mouse', 'Desligar mouse virtual', 'Desactivar ratón virtual'],
+	['Swap L3-R3 Sticks', 'Trocar L3 e R3', 'Intercambiar L3 y R3'],
+	['Auto Hide UI', 'Esconder janelas', 'Ocultar ventanas'],
+	['Axis Threshold', 'Zona morta', 'Zona muerta'],
+	['Deadline:', 'Limite:', 'Límite:'],
+	['Define how targets are selected in combat', 'Como o alvo é escolhido', 'Cómo se elige el objetivo'],
+	['Choose how skills are cast with gamepad', 'Como o controle usa habilidades', 'Cómo usa habilidades el mando'],
+	['Adjust mouse movement sensitivity for R3 stick', 'Sensibilidade do R3', 'Sensibilidad del R3'],
+	[
+		'Disable mouse input from gamepad for UI interaction',
+		'O controle deixa de mover o mouse nas janelas',
+		'El mando deja de mover el ratón en las ventanas'
+	],
+	['Swap L3 and R3 stick functions', 'Troca as funções de L3 e R3', 'Intercambia las funciones de L3 y R3'],
+	[
+		'Automatically hide UI during gameplay mouse movement',
+		'Esconde as janelas enquanto o mouse se move no jogo',
+		'Oculta las ventanas mientras el ratón se mueve en el juego'
+	],
+	['Set deadzone threshold for analog sticks', 'Zona morta dos analógicos', 'Zona muerta de los analógicos'],
+	['Select slot for', 'Escolha o espaço para', 'Elige el espacio para'],
+	[
+		'Use L2/R2 to change tab, D-pad to navigate slot, A to select, Select to cancel',
+		'L2/R2 troca de aba, direcional escolhe o espaço, A confirma, Select cancela',
+		'L2/R2 cambia de pestaña, la cruceta elige el espacio, A confirma, Select cancela'
+	],
+
+	// Login
+	['Sign Up', 'Criar conta', 'Crear cuenta'],
+	[
+		'Please select a Ragnarok replay file (.rrf).',
+		'Escolha um arquivo de replay do Ragnarok (.rrf).',
+		'Elige un archivo de repetición de Ragnarok (.rrf).'
+	],
+	['Sorry, no server found.', 'Nenhum servidor encontrado.', 'No se encontró ningún servidor.']
+];
+
+/** Texts followed by a number: "Skill bar 1-1", "Macro 1" */
+export const NUMBERED_TEXTS = [
+	['Skill bar', 'Barra', 'Barra'],
+	['Flag', 'Bandeira', 'Bandera'],
+	['Set', 'Conjunto', 'Conjunto']
+];

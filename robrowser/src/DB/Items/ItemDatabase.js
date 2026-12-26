@@ -1538,7 +1538,13 @@ export function createItemDatabase(DB, getUserCharpage, MsgStringTable) {
 						break;
 					// Show card prefix
 					default: {
-						const list = ['', 'Double ', 'Triple ', 'Quadruple '];
+						// Double, Triple and Quadruple, in the language of the client
+						const list = [
+							'',
+							DB.getClientMessage('MSI_DOUBLE', 446) + ' ',
+							DB.getClientMessage('MSI_TRIPLE', 447) + ' ',
+							DB.getClientMessage('MSI_QUADROPLE', 448) + ' '
+						];
 						const cards = {};
 						const cardList = [];
 

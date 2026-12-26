@@ -10,7 +10,7 @@
 import DB from 'DB/DBManager.js';
 import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
 import Session from 'Engine/SessionStorage.js';
-import MonsterTable from 'DB/Monsters/MonsterTable.js';
+import { getJobTitle } from 'DB/Jobs/JobTitle.js';
 import Preferences from 'Core/Preferences.js';
 import Renderer from 'Renderer/Renderer.js';
 import ItemInfo from 'UI/Components/ItemInfo/ItemInfo.js';
@@ -22,6 +22,7 @@ import cssText from './WriteRodex.css?raw';
 import InputBox from 'UI/Components/InputBox/InputBox.js';
 import Rodex from 'UI/Components/Rodex/Rodex.js';
 import Inventory from 'UI/Components/Inventory/Inventory.js';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Create Component
@@ -117,7 +118,7 @@ WriteRodex.initData = function initData(pkt) {
 
 WriteRodex.characterInfo = function characterInfo(pkt) {
 	const root = _root();
-	const text = `Lv${pkt.level}<br>${MonsterTable[pkt.Job]}<br>${pkt.CharID}`;
+	const text = `Lv${pkt.level}<br>${getJobTitle(pkt.Job)}<br>${pkt.CharID}`;
 
 	root.querySelector('.validate-name').style.display = 'none';
 
@@ -431,7 +432,7 @@ function onItemOver(event) {
 	overlay.style.display = '';
 	overlay.style.top = `${pos.top}px`;
 	overlay.style.left = `${pos.left + 35}px`;
-	overlay.textContent = `${DB.getItemName(item)} ${item.count || 1} ea`;
+	overlay.textContent = `${DB.getItemName(item)} ${item.count || 1} ${translate('ea')}`;
 
 	if (item.IsIdentified) {
 		overlay.classList.remove('grey');

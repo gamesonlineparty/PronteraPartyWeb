@@ -1,3 +1,5 @@
+import { translate } from 'UI/GUI/Translate.js';
+
 const MONSTER_ROW_CLASS = 'tooltip-monster-row';
 
 function createTextElement(className, text) {
@@ -80,7 +82,7 @@ export function renderWorldMapMonsterPanel(tooltip, monsters, visible) {
 	if (!entries.length) {
 		const empty = document.createElement('div');
 		empty.className = 'tooltip-monster-empty';
-		empty.textContent = 'No monster data';
+		empty.textContent = translate('No monster data');
 		list.appendChild(empty);
 		return;
 	}

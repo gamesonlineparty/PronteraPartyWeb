@@ -25,6 +25,7 @@ import 'UI/Elements/Elements.js';
 import htmlText from './CashShop.html?raw';
 import cssText from './CashShop.css?raw';
 import whenDrawn from 'UI/WhenDrawn.js';
+import { translate } from 'UI/GUI/Translate.js';
 
 const CashShop = new GUIComponent('CashShop', cssText);
 
@@ -477,7 +478,7 @@ CashShop.setSuccessCashShopUpdate = function setSuccessCashShopUpdate(res) {
 					CashShop.checkCartItemLen = 0;
 					UIManager.showMessageBox('Successfully done buying items from cash shop!', 'ok');
 					ChatBox.addText(
-						'Successfully done buying items from cash shop!',
+						translate('Successfully done buying items from cash shop!'),
 						ChatBox.TYPE.INFO,
 						ChatBox.FILTER.PUBLIC_LOG
 					);
@@ -489,7 +490,7 @@ CashShop.setSuccessCashShopUpdate = function setSuccessCashShopUpdate(res) {
 				//insuficient cashpoint or kafra points
 				UIManager.showMessageBox('Insuficient cash points or kafra points!', 'ok');
 				ChatBox.addText(
-					'Insuficient cash points or kafra points!',
+					translate('Insuficient cash points or kafra points!'),
 					ChatBox.TYPE.ERROR,
 					ChatBox.FILTER.PUBLIC_LOG
 				);
@@ -498,13 +499,17 @@ CashShop.setSuccessCashShopUpdate = function setSuccessCashShopUpdate(res) {
 			case 4:
 				//overweight limit
 				UIManager.showMessageBox("You are over you're weight limit!", 'ok');
-				ChatBox.addText('You are over youre weight limit!', ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
+				ChatBox.addText(
+					translate('You are over youre weight limit!'),
+					ChatBox.TYPE.ERROR,
+					ChatBox.FILTER.PUBLIC_LOG
+				);
 				break;
 
 			default:
 				UIManager.showMessageBox('Something went wrong while using cashshop!', 'ok');
 				ChatBox.addText(
-					'Something went wrong while using cashshop!',
+					translate('Something went wrong while using cashshop!'),
 					ChatBox.TYPE.ERROR,
 					ChatBox.FILTER.PUBLIC_LOG
 				);
@@ -813,13 +818,13 @@ function onClickActionCounterButtonCart(target) {
 
 	if (itemCart.amount >= 99 && counter === 'up') {
 		UIManager.showMessageBox('Max Quantity 99!', 'ok');
-		ChatBox.addText('Max Quantity 99!', ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
+		ChatBox.addText(translate('Max Quantity 99!'), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
 		return;
 	}
 
 	if (itemCart.amount <= 1 && counter === 'down') {
 		UIManager.showMessageBox('Minimum Quantity 1!', 'ok');
-		ChatBox.addText('Minimum Quantity 1!', ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
+		ChatBox.addText(translate('Minimum Quantity 1!'), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
 		return;
 	}
 
@@ -921,7 +926,7 @@ function addItemToCart(itemId, amount = 1) {
 
 	if (item.amount >= 99) {
 		UIManager.showMessageBox('Max Quantity 99!', 'ok');
-		ChatBox.addText('Max Quantity 99!', ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
+		ChatBox.addText(translate('Max Quantity 99!'), ChatBox.TYPE.ERROR, ChatBox.FILTER.PUBLIC_LOG);
 		return;
 	}
 

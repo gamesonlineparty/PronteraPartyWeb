@@ -16,6 +16,7 @@ import ClampToViewport from 'UI/ClampToViewport.js';
 import FitToScreen from 'UI/FitToScreen.js';
 import MobileLayout from 'UI/MobileLayout.js';
 import MessageBox, { fillMessageBox } from 'UI/Components/MessageBox/MessageBox.js';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Centralize popup position
@@ -210,7 +211,7 @@ class UIManager {
 		WinError.init = function Init() {
 			const root = this._shadow;
 
-			root.querySelector('.text').textContent = text;
+			root.querySelector('.text').textContent = translate(text);
 			Object.assign(this._host.style, _popupPosition());
 
 			root.querySelector('.btns').appendChild(
@@ -260,7 +261,7 @@ class UIManager {
 						})
 					]
 				: [];
-			fillMessageBox(this, text, buttons);
+			fillMessageBox(this, translate(text), buttons);
 		};
 
 		if (keydown) {
@@ -295,7 +296,7 @@ class UIManager {
 
 		WinPrompt.init = function Init() {
 			this.draggable();
-			fillMessageBox(this, text, [
+			fillMessageBox(this, translate(text), [
 				_createButton(btn_yes, () => {
 					WinPrompt.remove();
 					if (onYes) onYes();

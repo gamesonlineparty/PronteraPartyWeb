@@ -19,6 +19,7 @@ import htmlText from './CheckAttendance.html?raw';
 import cssText from './CheckAttendance.css?raw';
 import ChatBox from 'UI/Components/ChatBox/ChatBox.js';
 import 'UI/Elements/Elements.js';
+import { translate } from 'UI/GUI/Translate.js';
 
 /**
  * Create Component
@@ -88,7 +89,10 @@ CheckAttendance.onAppend = function onAppend() {
 		CheckAttendance.updateUI();
 		this.focus();
 	} else {
-		ChatBox.addText('Currently there is no attendance check event.', ChatBox.TYPE.ERROR | ChatBox.TYPE.SELF);
+		ChatBox.addText(
+			translate('Currently there is no attendance check event.'),
+			ChatBox.TYPE.ERROR | ChatBox.TYPE.SELF
+		);
 	}
 };
 
