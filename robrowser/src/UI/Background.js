@@ -58,6 +58,41 @@ const _ctx = _canvas.getContext('2d');
 /** The client's own screen, for the time the tiles take to load */
 const SCREEN_RATIO = 4 / 3;
 
+/** Loading screens of the client: loading00.jpg to loading11.jpg, as many as it uses with langtype 1 */
+const LOADING_COUNT = 12;
+
+/** They are 16:9 art saved as 640x480, which the client stretches back over the window */
+const LOADING_RATIO = 16 / 9;
+
+/**
+ * Show a loading screen whole, at its real proportions. What the window has
+ * left, on a phone above all, is filled with the same image, blurred.
+ *
+ * @param {string} url
+ */
+function showLoadingImage(url) {
+	const fill = document.createElement('div');
+	Object.assign(fill.style, {
+		position: 'absolute',
+		inset: '-5%',
+		background: `url(${url}) center / cover`,
+		filter: 'blur(24px) brightness(0.6)'
+	});
+
+	const image = document.createElement('div');
+	Object.assign(image.style, {
+		position: 'absolute',
+		top: '50%',
+		left: '50%',
+		transform: 'translate(-50%, -50%)',
+		width: `min(100cqw, ${100 * LOADING_RATIO}cqh)`,
+		height: `min(100cqh, ${100 / LOADING_RATIO}cqw)`,
+		background: `url(${url}) center / 100% 100%`
+	});
+
+	_container.append(fill, image);
+}
+
 /**
  * Size a grid of tiles to cover the container without stretching them.
  *
@@ -107,6 +142,16 @@ class Background {
 	static _loading = [];
 
 	/**
+	 * @var {string|null} loading screen kept while the game starts, which sets it more than once
+	 */
+	static _startup = null;
+
+	/**
+	 * @var {number} last image asked for: an older one that arrives late is not shown over it
+	 */
+	static _imageId = 0;
+
+	/**
 	 * @var {object|null} removal in progress, dropped when a background is set during its fade
 	 */
 	static _removal = null;
@@ -117,8 +162,6 @@ class Background {
 	 * @param {Array} loading - Array of loading filenames stored in clientinfo.xml
 	 */
 	static init(loading) {
-		let i;
-
 		Background._progress = 0;
 		_canvas.style.zIndex = '1';
 
@@ -130,10 +173,10 @@ class Background {
 		}
 
 		// Generate default loadings
-		Background._loading.length = 5;
-		for (i = 1; i <= 5; ++i) {
-			Background._loading[i - 1] = `loading${i < 10 ? '0' + i : i}.jpg`;
-		}
+		Background._loading = Array.from(
+			{ length: LOADING_COUNT },
+			(_, i) => `loading${String(i).padStart(2, '0')}.jpg`
+		);
 	}
 
 	/**
@@ -158,6 +201,7 @@ class Background {
 	 */
 	static setImage(filename, callback) {
 		const exist = !!_container.parentNode;
+		const imageId = ++Background._imageId;
 		Background._progress = -1;
 		Background._removal = null;
 
@@ -221,10 +265,16 @@ class Background {
 			Client.loadFile(
 				fullPath,
 				url => {
-					Object.assign(_container.style, {
-						backgroundImage: `url(${url})`,
-						backgroundSize: 'cover'
-					});
+					if (imageId !== Background._imageId) {
+						// Replaced while it was loading
+					} else if (Background._loading.includes(filename)) {
+						showLoadingImage(url);
+					} else {
+						Object.assign(_container.style, {
+							backgroundImage: `url(${url})`,
+							backgroundSize: 'cover'
+						});
+					}
 					if (exist && callback) callback();
 				},
 				() => {
@@ -277,7 +327,27 @@ class Background {
 	 * @param {function} callback once the background is display (optional)
 	 */
 	static setLoginBackground(callback) {
+		Background._startup = null;
 		Background.setImage(Background.getLoginBackgroundName(), callback);
+	}
+
+	/**
+	 * @returns {string} one of the loading screens, at random
+	 */
+	static getLoadingName() {
+		const index = Math.floor(Math.random() * Background._loading.length);
+		return Background._loading[index] || 'loading01.jpg';
+	}
+
+	/**
+	 * Add the background shown while the game starts, before the login: the
+	 * same loading screen until the login or a map replaces it
+	 *
+	 * @param {function} callback once the background is display (optional)
+	 */
+	static setStartup(callback) {
+		Background._startup ??= Background.getLoadingName();
+		Background.setImage(Background._startup, callback);
 	}
 
 	/**
@@ -286,9 +356,8 @@ class Background {
 	 * @param {function} callback once the loading is display (optional)
 	 */
 	static setLoading(callback) {
-		const index = Math.floor(Math.random() * Background._loading.length);
-
-		Background.setImage(Background._loading[index] || 'loading01.jpg', () => {
+		Background._startup = null;
+		Background.setImage(Background.getLoadingName(), () => {
 			_canvas.style.zIndex = '999';
 			Background.setPercent(0.0);
 

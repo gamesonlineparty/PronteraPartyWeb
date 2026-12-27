@@ -116,7 +116,7 @@ class LoginEngine {
 			DB.startedLazyInit = true;
 			Background.init();
 			Background.resize(Renderer.width, Renderer.height);
-			Background.setImage('bgi_temp.bmp');
+			Background.setStartup();
 			DB.onProgress = (i, count) => {
 				Background.setPercent(Math.floor((i / count) * 100));
 			};

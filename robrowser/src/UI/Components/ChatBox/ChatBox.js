@@ -8,6 +8,7 @@
  * @author Vincent Thibault
  */
 
+import { localChatTabName } from 'Utils/PageLanguage.js';
 import DB from 'DB/DBManager.js';
 import Renderer from 'Renderer/Renderer.js';
 import Client from 'Core/Client.js';
@@ -693,7 +694,7 @@ ChatBox.init = function init() {
 		// Load saved tabs
 		for (let i = 0; i < _preferences.tabs.length; i++) {
 			if (_preferences.tabs[i]) {
-				const tabName = _preferences.tabs[i].name;
+				const tabName = localChatTabName(_preferences.tabs[i].name);
 				const tabSettings = _preferences.tabOption[i];
 				ChatBox.addNewTab(tabName, tabSettings);
 			}
@@ -811,7 +812,7 @@ ChatBox.addNewTab = function addNewTab(name, settings) {
 	const root = _root();
 
 	if (!name) {
-		name = 'New Tab';
+		name = localChatTabName('New Tab');
 	}
 	if (!settings) {
 		settings = [

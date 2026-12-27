@@ -43,3 +43,23 @@ const LEFT_IN_ENGLISH = {
 export function translateLeftover(message, lang) {
 	return pickByLanguage(LEFT_IN_ENGLISH, {}, lang)[message] ?? message;
 }
+
+/** Names the chat gives its own tabs: [en, pt, es], as in the client's tables (1291 and 1292) */
+const CHAT_TABS = [
+	['Public', 'Público', 'Público'],
+	['Battle', 'Batalha', 'Batalla'],
+	['New Tab', 'Nova aba', 'Nueva pestaña']
+];
+
+/**
+ * A chat tab keeps the name it was saved with. One the chat named itself
+ * follows the language of the page; one the player named stays as it is.
+ *
+ * @param {string} name
+ * @param {string} [lang]
+ * @returns {string}
+ */
+export function localChatTabName(name, lang) {
+	const row = CHAT_TABS.find(names => names.includes(name));
+	return row ? row[pickByLanguage({ pt: 1, es: 2 }, 0, lang)] : name;
+}
