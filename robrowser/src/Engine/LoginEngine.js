@@ -33,7 +33,7 @@ import Background from 'UI/Background.js';
 import MD5 from 'Vendors/spark-md5.min.js';
 import Rijndael from 'Utils/Rijndael.js';
 import TOTP from 'Utils/TOTP.js';
-import WinLoginOTP from 'UI/Components/WinLoginOTP/WinLoginOTP.js';
+import WinLoginOTP, { otpTexts } from 'UI/Components/WinLoginOTP/WinLoginOTP.js';
 import WinLogin from 'UI/Components/WinLogin/WinLogin.js';
 
 /**
@@ -371,11 +371,19 @@ function onConnectionRequest(username, password) {
 }
 
 /**
- * Send 6-digit TOTP code to OTP server (0x0C23)
+ * Send 6-digit TOTP code to OTP server (0x0C23), or to the login server that
+ * asked for it after the password (0x0AD0)
  *
  * @param {string} otp
  */
 function sendOtpCode(otp) {
+	if (Configs.get('loginMode') !== 'token') {
+		const code = new PACKET.CA.MOTP();
+		code.otp = String(otp).trim().slice(0, 6);
+		Network.sendPacket(code);
+		return;
+	}
+
 	const pkt = new PACKET.CA.OTP_AUTH();
 	pkt.otp = String(otp).trim().slice(0, 6);
 	pkt.padding = 0;
@@ -404,11 +412,7 @@ function promptOtpCode() {
 		Network.expectClose();
 		Network.close();
 		UIManager.showMessageBox(
-			DB.getClientMessage(
-				'MSI_INPUT_TIME_EXCEEDED_SIGN_IN_AGAIN',
-				3350,
-				'Input time exceeded. Please sign in again.'
-			),
+			otpTexts().timeout,
 			'ok',
 			() => {
 				UIManager.removeComponents();
@@ -426,12 +430,13 @@ function promptOtpCode() {
  * @param {object} pkt - PACKET.AC.OTP_TOKEN
  */
 function onOtpTokenReceived(pkt) {
-	if (Configs.get('loginMode') !== 'token') {
+	const loginType = pkt.login_type;
+
+	// A login server without token mode only asks for the authenticator code
+	if (Configs.get('loginMode') !== 'token' && loginType !== 400 && loginType !== 500) {
 		console.warn('[LOGIN] Ignoring unexpected 0x0AE3 OTP packet outside token login mode');
 		return;
 	}
-
-	const loginType = pkt.login_type;
 
 	if (loginType === 0) {
 		// Stage 2: disconnect from OTP server and connect to Account server with token
@@ -480,7 +485,7 @@ function onOtpTokenReceived(pkt) {
 	} else if (loginType === 300 || loginType === 500) {
 		WinLoading.remove();
 		UIManager.showMessageBox(
-			loginType === 300 ? 'OTP token malformed. Please try again.' : 'Wrong OTP code. Please try again.',
+			loginType === 300 ? 'OTP token malformed. Please try again.' : otpTexts().wrong,
 			'ok',
 			() => promptOtpCode(),
 			true

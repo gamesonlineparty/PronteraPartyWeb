@@ -16530,6 +16530,19 @@ PACKET.CA.OTP_AUTH.prototype.build = function () {
 	return pkt_buf;
 };
 
+// 0x0ad0 - CT_MOTP (authenticator code, on the connection that asked for it)
+PACKET.CA.MOTP = function PACKET_CA_MOTP() {
+	this.otp = '';
+};
+PACKET.CA.MOTP.prototype.build = function () {
+	const pkt_len = 2 + 9;
+	const pkt_buf = new BinaryWriter(pkt_len);
+
+	pkt_buf.writeShort(0x0ad0);
+	pkt_buf.writeString(this.otp, 9);
+	return pkt_buf;
+};
+
 // 0x0c32 - AC_ACCEPT_LOGIN4 (ROLA account info + hostname-based server list)
 PACKET.AC.ACCEPT_LOGIN4 = function PACKET_AC_ACCEPT_LOGIN4(fp, end) {
 	this.AuthCode = fp.readLong();

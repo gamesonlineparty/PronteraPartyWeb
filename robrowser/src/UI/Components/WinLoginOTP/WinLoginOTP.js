@@ -12,6 +12,7 @@ import Client from 'Core/Client.js';
 import Sound from 'Audio/SoundManager.js';
 import KEYS from 'Controls/KeyEventHandler.js';
 import UIManager from 'UI/UIManager.js';
+import { pickByLanguage } from 'Utils/PageLanguage.js';
 import GUIComponent from 'UI/GUIComponent.js';
 import 'UI/Elements/Elements.js';
 import htmlText from './WinLoginOTP.html?raw';
@@ -33,27 +34,51 @@ export const OTP_TIMEOUT_MS = 60000;
 const BUTTON_SOUND = '\xB9\xF6\xC6\xB0\xBC\xD2\xB8\xAE.wav';
 
 /**
- * Client message ids (MSGSTRINGID.h)
+ * Our own texts, the same as in the PC client: the client's tables send the
+ * player to an app that this server does not use ("GNJOY MOTP").
  */
-const MSI = {
-	MOTP: ['MSI_MOTP', 3254],
-	DESCRIPTION_1: ['MSI_OTPWND_DESCRIPTION_1', 3385],
-	DESCRIPTION_2: ['MSI_OTPWND_DESCRIPTION_2', 3386],
-	INPUT_TIME: ['MSI_OTP_INPUT_TIME', 3410],
-	AUTH_CODE: ['MSI_AUTHORIZATION_CODE', 3255],
-	OK: ['MSI_OK', 3384],
-	MUST_6_CHAR: ['MSI_OTP_MUST_6_CHAR', 1750]
+const TEXTS = {
+	en: {
+		title: 'Login code',
+		line1: 'Open your authenticator app',
+		line2: 'and type the 6 digit code.',
+		time: 'Time left',
+		code: 'Code',
+		ok: 'OK',
+		length: 'The code has 6 digits.',
+		wrong: 'Wrong or already used code. Wait for the next one.',
+		timeout: 'Time is up. Please log in again.'
+	},
+	pt: {
+		title: 'Código de login',
+		line1: 'Abra o aplicativo autenticador',
+		line2: 'e digite o código de 6 dígitos.',
+		time: 'Tempo',
+		code: 'Código',
+		ok: 'Confirmar',
+		length: 'O código tem 6 dígitos.',
+		wrong: 'Código errado ou já usado. Espere o próximo.',
+		timeout: 'O tempo acabou. Faça login de novo.'
+	},
+	es: {
+		title: 'Código de acceso',
+		line1: 'Abre la app de autenticación',
+		line2: 'y escribe el código de 6 dígitos.',
+		time: 'Tiempo',
+		code: 'Código',
+		ok: 'Confirmar',
+		length: 'El código tiene 6 dígitos.',
+		wrong: 'Código incorrecto o ya usado. Espera el siguiente.',
+		timeout: 'Se acabó el tiempo. Inicia sesión de nuevo.'
+	}
 };
 
 /**
- * Lookup a client message by MSI name, falling back to numeric id and default text
- *
- * @param {[string, number]} entry
- * @param {string} defaultText
- * @return {string}
+ * @param {string} [lang] - language of the page by default
+ * @return {typeof TEXTS.en}
  */
-function msg([name, id], defaultText) {
-	return DB.getClientMessage(name, id, defaultText);
+export function otpTexts(lang) {
+	return pickByLanguage(TEXTS, TEXTS.en, lang);
 }
 
 /**
@@ -159,22 +184,22 @@ WinLoginOTP.onAppend = function onAppend() {
 	_showingAlert = false;
 
 	if (_titleEl) {
-		_titleEl.textContent = msg(MSI.MOTP, 'OTP');
+		_titleEl.textContent = otpTexts().title;
 	}
 	if (_desc1El) {
-		_desc1El.textContent = msg(MSI.DESCRIPTION_1, 'Please enter your OTP code.');
+		_desc1El.textContent = otpTexts().line1;
 	}
 	if (_desc2El) {
-		_desc2El.textContent = msg(MSI.DESCRIPTION_2, '');
+		_desc2El.textContent = otpTexts().line2;
 	}
 	if (_timerLabelEl) {
-		_timerLabelEl.textContent = msg(MSI.INPUT_TIME, 'Time Remaining');
+		_timerLabelEl.textContent = otpTexts().time;
 	}
 	if (_codeLabelEl) {
-		_codeLabelEl.textContent = msg(MSI.AUTH_CODE, 'Auth Code');
+		_codeLabelEl.textContent = otpTexts().code;
 	}
 	if (_btnConfirm) {
-		_btnConfirm.textContent = msg(MSI.OK, 'OK');
+		_btnConfirm.textContent = otpTexts().ok;
 	}
 
 	syncConfirmButtonSize();
@@ -322,7 +347,7 @@ function submit() {
 	if (code.length !== OTP_CODE_LENGTH) {
 		_showingAlert = true;
 		UIManager.showMessageBox(
-			msg(MSI.MUST_6_CHAR, 'Please enter a 6-digit OTP code.'),
+			otpTexts().length,
 			'ok',
 			() => {
 				_showingAlert = false;
